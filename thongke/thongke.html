@@ -1,0 +1,58 @@
+<!-- Phân hệ Thống kê & Báo cáo -->
+<section id="trang_thongke" class="phan_he_trang hidden max-w-7xl mx-auto space-y-6 khung_xuat_hien">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-xl border border-zinc-200/80">
+            <span class="text-xs font-medium text-zinc-500">Tổng doanh thu lũy kế</span>
+            <p id="tk_tongdoanhthu" class="text-2xl font-semibold text-zinc-950 mt-2 tracking-tight so_thang_hang">0 ₫</p>
+            <p class="text-[11px] text-zinc-400 mt-1">Toàn bộ hóa đơn đã thanh toán</p>
+        </div>
+        <div class="bg-white p-5 rounded-xl border border-zinc-200/80">
+            <span class="text-xs font-medium text-zinc-500">Tổng số hóa đơn</span>
+            <p id="tk_tonghoadon" class="text-2xl font-semibold text-zinc-950 mt-2 tracking-tight so_thang_hang">0</p>
+            <p class="text-[11px] text-zinc-400 mt-1">Lịch sử giao dịch toàn hệ thống</p>
+        </div>
+        <div class="bg-white p-5 rounded-xl border border-zinc-200/80">
+            <span class="text-xs font-medium text-zinc-500">Tổng tồn kho hiện tại</span>
+            <p id="tk_tongtonkho" class="text-2xl font-semibold text-zinc-950 mt-2 tracking-tight so_thang_hang">0</p>
+            <p class="text-[11px] text-zinc-400 mt-1">Thiết bị sẵn sàng trong kho</p>
+        </div>
+        <div class="bg-white p-5 rounded-xl border border-zinc-200/80">
+            <span class="text-xs font-medium text-zinc-500">Tổng khách hàng</span>
+            <p id="tk_tongkhachhang" class="text-2xl font-semibold text-zinc-950 mt-2 tracking-tight so_thang_hang">0</p>
+            <p class="text-[11px] text-zinc-400 mt-1">Hồ sơ lưu trữ trên hệ thống</p>
+        </div>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white p-5 rounded-xl border border-zinc-200/80">
+            <div class="mb-4">
+                <h3 class="text-sm font-semibold text-zinc-950">Biểu đồ xu hướng doanh thu</h3>
+                <p class="text-xs text-zinc-400 mt-0.5">Biến động doanh số bán hàng 7 ngày qua</p>
+            </div>
+            <div class="relative h-64 w-full"><canvas id="bieudoxuhuongthang"></canvas></div>
+        </div>
+        <div class="bg-white p-5 rounded-xl border border-zinc-200/80">
+            <div class="mb-4">
+                <h3 class="text-sm font-semibold text-zinc-950">So sánh doanh số theo nhóm thiết bị</h3>
+                <p class="text-xs text-zinc-400 mt-0.5">Xếp hạng nhóm sản phẩm đóng góp doanh thu cao nhất</p>
+            </div>
+            <div class="relative h-64 w-full"><canvas id="bieudotopsanpham"></canvas></div>
+        </div>
+    </div>
+    <div class="bg-white rounded-xl border border-zinc-200/80 overflow-hidden">
+        <div class="px-5 py-4 border-b border-zinc-100"><h3 class="text-sm font-semibold text-zinc-950">Báo cáo chi tiết doanh thu theo danh mục</h3></div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="border-b border-zinc-100 text-[11px] font-medium text-zinc-400 uppercase">
+                        <th class="py-3 px-4">Mã DM</th>
+                        <th class="py-3 px-4">Tên danh mục</th>
+                        <th class="py-3 px-4 text-right">Số lượng bán</th>
+                        <th class="py-3 px-4 text-right">Doanh thu</th>
+                        <th class="py-3 px-4 text-right">Tỷ trọng</th>
+                    </tr>
+                </thead>
+                <tbody id="bangchitietthongke" class="divide-y divide-zinc-100 text-[13px]"></tbody>
+            </table>
+        </div>
+    </div>
+</section>

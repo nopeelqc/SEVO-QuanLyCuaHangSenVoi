@@ -1,0 +1,23 @@
+:root {
+    --fontchinh: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: var(--fontchinh);
+}
+
+@keyframes xuathiennhe {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.khung_xuat_hien {
+    animation: xuathiennhe 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}

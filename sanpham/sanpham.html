@@ -1,0 +1,30 @@
+<!-- Phân hệ Sản phẩm & Danh mục -->
+<section id="trang_sanpham" class="phan_he_trang hidden max-w-7xl mx-auto space-y-5 khung_xuat_hien">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+            <input type="text" id="timkiemsanpham" placeholder="Tìm mã SP hoặc tên thiết bị..." class="px-3.5 py-2 text-xs bg-white border border-zinc-200 rounded-lg focus:outline-none focus:border-zinc-900 w-64">
+            <select id="locdanhmuc" class="px-3 py-2 text-xs bg-white border border-zinc-200 rounded-lg focus:outline-none focus:border-zinc-900"></select>
+        </div>
+        <button type="button" onclick="momodalsanpham()" class="px-4 py-2 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-medium rounded-lg transition cursor-pointer">+ Thêm sản phẩm</button>
+    </div>
+    <div class="bg-white rounded-xl border border-zinc-200/80 overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="border-b border-zinc-100 text-[11px] font-medium text-zinc-400 uppercase">
+                        <th class="py-3 px-4">Mã SP</th>
+                        <th class="py-3 px-4">Tên thiết bị</th>
+                        <th class="py-3 px-4">Danh mục</th>
+                        <th class="py-3 px-4">ĐVT</th>
+                        <th class="py-3 px-4 text-right">Giá nhập</th>
+                        <th class="py-3 px-4 text-right">Giá bán</th>
+                        <th class="py-3 px-4 text-right">Tồn kho</th>
+                        <th class="py-3 px-4 text-center">Bảo hành</th>
+                        <th class="py-3 px-4 text-center">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody id="bangsanpham" class="divide-y divide-zinc-100 text-[13px]"></tbody>
+            </table>
+        </div>
+    </div>
+</section>

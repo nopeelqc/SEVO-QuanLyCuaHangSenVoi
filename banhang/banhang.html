@@ -1,0 +1,62 @@
+<!-- Phân hệ Bán hàng & Hóa đơn -->
+<section id="trang_banhang" class="phan_he_trang hidden max-w-7xl mx-auto space-y-6 khung_xuat_hien">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-white p-5 rounded-xl border border-zinc-200/80 space-y-4">
+            <h3 class="text-sm font-semibold text-zinc-950">Lập hóa đơn mới</h3>
+            <div>
+                <label class="block text-xs font-medium text-zinc-600 mb-1.5">Khách hàng</label>
+                <select id="chonkhachhang_hd" class="w-full px-3 py-2 text-sm bg-white border border-zinc-200 rounded-lg focus:outline-none focus:border-zinc-900"></select>
+            </div>
+            <div class="grid grid-cols-12 gap-2">
+                <div class="col-span-8">
+                    <label class="block text-xs font-medium text-zinc-600 mb-1.5">Chọn thiết bị</label>
+                    <select id="chonsanpham_hd" class="w-full px-3 py-2 text-sm bg-white border border-zinc-200 rounded-lg focus:outline-none focus:border-zinc-900"></select>
+                </div>
+                <div class="col-span-4">
+                    <label class="block text-xs font-medium text-zinc-600 mb-1.5">Số lượng</label>
+                    <input type="number" id="soluong_hd" value="1" min="1" class="w-full px-3 py-2 text-sm bg-white border border-zinc-200 rounded-lg focus:outline-none focus:border-zinc-900">
+                </div>
+            </div>
+            <button type="button" id="nutthemvaogio" class="w-full py-2 px-3 bg-zinc-100 hover:bg-zinc-200/80 text-zinc-900 text-xs font-medium rounded-lg transition cursor-pointer">+ Thêm vào danh sách mua</button>
+            <div class="border border-zinc-100 rounded-lg overflow-hidden">
+                <table class="w-full text-left text-xs">
+                    <thead class="bg-zinc-50 text-zinc-500 border-b border-zinc-100">
+                        <tr>
+                            <th class="py-2 px-3">Thiết bị</th>
+                            <th class="py-2 px-2 text-center">SL</th>
+                            <th class="py-2 px-3 text-right">Thành tiền</th>
+                            <th class="py-2 px-2"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="danhsachgiohang" class="divide-y divide-zinc-100"></tbody>
+                </table>
+            </div>
+            <div class="pt-2 border-t border-zinc-100 flex items-center justify-between">
+                <span class="text-xs font-medium text-zinc-500">Tổng thanh toán</span>
+                <span id="tongtienhoadon" class="text-lg font-semibold text-zinc-950 so_thang_hang">0 ₫</span>
+            </div>
+            <button type="button" id="nutluuhoadon" class="w-full py-2.5 px-4 bg-zinc-900 hover:bg-zinc-800 text-white text-sm font-medium rounded-lg transition cursor-pointer">Xác nhận thanh toán & Xuất hóa đơn</button>
+        </div>
+        <div class="lg:col-span-7 bg-white rounded-xl border border-zinc-200/80 overflow-hidden">
+            <div class="px-5 py-4 border-b border-zinc-100 flex flex-wrap items-center justify-between gap-3">
+                <h3 class="text-sm font-semibold text-zinc-950">Danh sách hóa đơn</h3>
+                <input type="text" id="timkiemhoadon" placeholder="Tìm mã HĐ hoặc tên khách..." class="px-3 py-1.5 text-xs bg-zinc-50 border border-zinc-200 rounded-lg focus:outline-none focus:border-zinc-900 w-56">
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-zinc-100 text-[11px] font-medium text-zinc-400 uppercase">
+                            <th class="py-3 px-4">Mã HĐ</th>
+                            <th class="py-3 px-4">Khách hàng</th>
+                            <th class="py-3 px-4">NV lập</th>
+                            <th class="py-3 px-4">Ngày lập</th>
+                            <th class="py-3 px-4 text-right">Tổng tiền</th>
+                            <th class="py-3 px-4 text-center">Chi tiết</th>
+                        </tr>
+                    </thead>
+                    <tbody id="banglichsuhoadon" class="divide-y divide-zinc-100 text-[13px]"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>

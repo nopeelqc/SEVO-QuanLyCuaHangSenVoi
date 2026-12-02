@@ -1,0 +1,40 @@
+<!-- Phân hệ Tổng quan / Bảng điều khiển (được nhúng vào index.html hoặc xem tách riêng) -->
+<section id="trang_tongquan" class="phan_he_trang max-w-7xl mx-auto space-y-6 khung_xuat_hien">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-xl border border-zinc-200/80 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-zinc-500">Doanh thu hôm nay</span>
+                <i data-lucide="wallet" class="w-4 h-4 text-zinc-400"></i>
+            </div>
+            <p id="chiso_doanhthungay" class="text-2xl font-semibold text-zinc-950 mt-2.5 tracking-tight so_thang_hang">0 ₫</p>
+            <div class="flex items-center justify-between gap-2 mt-1.5">
+                <p id="chuthich_doanhthungay" class="text-[11px] text-zinc-400">Phát sinh trong ngày</p>
+                <span id="sosanh_doanhthu_homqua" class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 so_thang_hang shrink-0"></span>
+            </div>
+        </div>
+        <div class="bg-white p-5 rounded-xl border border-zinc-200/80 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-zinc-500">Hóa đơn hôm nay</span>
+                <i data-lucide="file-text" class="w-4 h-4 text-zinc-400"></i>
+            </div>
+            <p id="chiso_hoadonngay" class="text-2xl font-semibold text-zinc-950 mt-2.5 tracking-tight so_thang_hang">0</p>
+            <p class="text-[11px] text-zinc-400 mt-1.5">Đơn hàng đã thanh toán</p>
+        </div>
+        <div class="bg-white p-5 rounded-xl border border-zinc-200/80 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-medium text-zinc-500">Công nợ</span>
+                <button type="button" id="nutchedo_congno" onclick="doichedocongno()" class="px-2 py-0.5 text-[11px] font-semibold rounded border border-zinc-300 bg-zinc-100 hover:bg-zinc-200 text-zinc-900 transition cursor-pointer">Nhà cung cấp</button>
+            </div>
+            <p id="chiso_congno" class="text-2xl font-semibold text-zinc-950 mt-2.5 tracking-tight so_thang_hang">0 ₫</p>
+            <p id="chuthich_congno" class="text-[11px] text-zinc-400 mt-1.5">Tiền mình nợ nhà cung cấp</p>
+        </div>
+        <div class="bg-white p-5 rounded-xl border border-zinc-200/80 cursor-pointer hover:border-zinc-300 transition flex flex-col justify-between" onclick="chuyentrang('khohang')">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-zinc-500">Sắp hết hàng</span>
+                <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-500"></i>
+            </div>
+            <p id="chiso_saphethang" class="text-2xl font-semibold text-zinc-950 mt-2.5 tracking-tight so_thang_hang">0</p>
+            <p class="text-[11px] text-zinc-400 mt-1.5">Mẫu có tồn kho &le; 5</p>
+        </div>
+    </div>
+</section>

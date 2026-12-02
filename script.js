@@ -1,0 +1,132 @@
+let chedocongno = 'nhacungcap';
+let kydoanhthubieudo = '7ngay';
+
+function dinhdangtien(sotien) {
+    return new Intl.NumberFormat('vi-VN').format(sotien) + ' ₫';
+}
+
+function hienthongbao(noidung) {
+    const hop = document.getElementById('hopthongbao');
+    if (!hop) return;
+    hop.textContent = noidung;
+    hop.classList.remove('translate-y-20', 'opacity-0');
+    setTimeout(() => hop.classList.add('translate-y-20', 'opacity-0'), 2600);
+}
+
+function chuyentrang(matrang) {
+    const danhsachtieude = {
+        tongquan: 'Bảng điều khiển',
+        banhang: 'Bán hàng & Hóa đơn',
+        sanpham: 'Sản phẩm & Danh mục',
+        khohang: 'Nhập kho & Nhà cung cấp',
+        khachhang: 'Quản lý Khách hàng',
+        thongke: 'Thống kê & Báo cáo',
+        taikhoan: 'Tài khoản & Phân quyền'
+    };
+
+    document.querySelectorAll('.phan_he_trang').forEach((phan) => phan.classList.add('hidden'));
+    const trangdich = document.getElementById('trang_' + matrang);
+    if (trangdich) trangdich.classList.remove('hidden');
+
+    document.querySelectorAll('.muc_menu').forEach((nut) => {
+        nut.classList.toggle('dang_chon', nut.dataset.trang === matrang);
+    });
+
+    const tieude = document.getElementById('tieudetrang');
+    if (tieude && danhsachtieude[matrang]) tieude.textContent = danhsachtieude[matrang];
+
+    document.getElementById('thanhben')?.classList.remove('mo_mobile');
+    capnhattoanbogiaodien();
+}
+
+function khoitaodongho() {
+    const thedongho = document.getElementById('donghothucte');
+    if (!thedongho) return;
+    const capnhat = () => {
+        thedongho.textContent = new Date().toLocaleString('vi-VN', {
+            weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric',
+            hour: '2-digit', minute: '2-digit', second: '2-digit'
+        });
+    };
+    capnhat();
+    setInterval(capnhat, 1000);
+}
+
+function kiemtraphiennguoidung() {
+    const daDangNhap = sessionStorage.getItem('sevo_da_dang_nhap');
+    if (daDangNhap !== 'true') {
+        window.location.replace('dangnhap/dangnhap.html');
+        return;
+    }
+
+    const nguoiDung = JSON.parse(sessionStorage.getItem('sevo_nguoi_dung') || '{}');
+    const elTen = document.getElementById('tennguoidung');
+    const elVaiTro = document.getElementById('vaitronguoidung');
+    const elChuCai = document.getElementById('chucaidau');
+
+    if (elTen) elTen.textContent = nguoiDung.ho_ten || 'Nhân viên';
+    if (elVaiTro) elVaiTro.textContent = nguoiDung.quyen === 'admin' ? 'Quản trị viên' : 'Nhân viên bán hàng';
+    if (elChuCai && nguoiDung.ho_ten) elChuCai.textContent = nguoiDung.ho_ten.charAt(0).toUpperCase();
+
+    if (nguoiDung.quyen !== 'admin') {
+        document.querySelectorAll('[data-quyen="admin"]').forEach((el) => el.classList.add('hidden'));
+    }
+
+    document.getElementById('nutdangxuat')?.addEventListener('click', () => {
+        sessionStorage.removeItem('sevo_da_dang_nhap');
+        sessionStorage.removeItem('sevo_nguoi_dung');
+        window.location.replace('dangnhap/dangnhap.html');
+    });
+}
+
+function capnhattoanbogiaodien() {
+    const csdl = laycsdl();
+    const mapKhachHang = Object.fromEntries(csdl.khach_hang.map((kh) => [kh.ma_kh, kh]));
+    const mapDanhMuc = Object.fromEntries(csdl.danh_muc.map((dm) => [dm.ma_dm, dm.ten_dm]));
+    const mapSanPham = Object.fromEntries(csdl.san_pham.map((sp) => [sp.ma_sp, sp]));
+    const mapNhanVien = Object.fromEntries(csdl.tai_khoan.map((nv) => [nv.ma_nv, nv.ho_ten]));
+    const mapNCC = Object.fromEntries(csdl.nha_cung_cap.map((ncc) => [ncc.ma_ncc, ncc.ten_ncc]));
+
+    const dulieuthongkedm = typeof renderTongQuan === 'function'
+        ? renderTongQuan(csdl, { mapKhachHang, mapDanhMuc, chedocongno, kydoanhthubieudo })
+        : [];
+
+    if (typeof renderBanHang === 'function') {
+        renderBanHang(csdl, { mapKhachHang, mapNhanVien });
+    }
+    if (typeof renderSanPham === 'function') {
+        renderSanPham(csdl, { mapDanhMuc });
+    }
+    if (typeof renderKhoHang === 'function') {
+        renderKhoHang(csdl, { mapSanPham, mapNCC });
+    }
+    if (typeof renderKhachHang === 'function') {
+        renderKhachHang(csdl);
+    }
+    if (typeof renderThongKe === 'function') {
+        renderThongKe(csdl, { dulieuthongkedm });
+    }
+    if (typeof renderTaiKhoan === 'function') {
+        renderTaiKhoan(csdl);
+    }
+
+    if (window.lucide) lucide.createIcons();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    kiemtraphiennguoidung();
+    khoitaodongho();
+    capnhattoanbogiaodien();
+
+    document.querySelectorAll('.muc_menu').forEach((nut) => {
+        nut.addEventListener('click', () => chuyentrang(nut.dataset.trang));
+    });
+
+    document.getElementById('nutthugon')?.addEventListener('click', () => {
+        document.getElementById('thanhben').classList.toggle('da_thu_gon');
+    });
+
+    document.getElementById('nutmenumobile')?.addEventListener('click', () => {
+        document.getElementById('thanhben').classList.toggle('mo_mobile');
+    });
+});

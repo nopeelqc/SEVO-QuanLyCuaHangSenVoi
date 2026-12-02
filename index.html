@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEVO — Hệ thống quản lý bán hàng</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="tongquan/tongquan.css">
+    <link rel="stylesheet" href="banhang/banhang.css">
+    <link rel="stylesheet" href="sanpham/sanpham.css">
+    <link rel="stylesheet" href="khohang/khohang.css">
+    <link rel="stylesheet" href="khachhang/khachhang.css">
+    <link rel="stylesheet" href="thongke/thongke.css">
+    <link rel="stylesheet" href="taikhoan/taikhoan.css">
+</head>
+<body class="bg-white text-zinc-950 antialiased overflow-hidden">
+
+    <div class="flex h-screen w-screen overflow-hidden">
+        <!-- THANH BÊN TRÁI -->
+        <aside id="thanhben" class="thanh_ben w-60 bg-[#FAFAFA] border-r border-zinc-200/80 flex flex-col justify-between shrink-0 z-30">
+            <div>
+                <div class="dau_thanh_ben h-14 px-4 flex items-center justify-between">
+                    <div class="khung_logo_thanh_ben flex items-center gap-2.5 overflow-hidden">
+                        <div class="w-7 h-7 rounded-md bg-zinc-900 text-white flex items-center justify-center font-semibold text-xs shrink-0">
+                            SV
+                        </div>
+                        <span class="nhan_menu font-semibold text-sm tracking-tight text-zinc-950 whitespace-nowrap">SEVO</span>
+                    </div>
+                    <button id="nutthugon" title="Thu gọn / Mở rộng thanh bên"
+                        class="p-1.5 rounded-md text-zinc-500 hover:text-zinc-950 hover:bg-zinc-200/60 transition cursor-pointer shrink-0">
+                        <i data-lucide="panel-left" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <nav class="px-2.5 py-2 space-y-0.5" id="danhsachmenu">
+                    <button data-trang="tongquan" data-tieude="Bảng điều khiển" class="muc_menu dang_chon w-full flex items-center gap-2.5 px-3 py-2 rounded-md text-[13px] font-medium text-zinc-600 hover:text-zinc-950 hover:bg-zinc-200/50 transition cursor-pointer">
+                        <i data-lucide="layout-grid" class="w-4 h-4 shrink-0"></i>
+                        <span class="nhan_menu whitespace-nowrap">Bảng điều khiển</span>
+                    </button>
+
+                    <button data-trang="banhang" data-tieude="Bán hàng & Hóa đơn" class="muc_menu w-full flex items-center gap-2.5 px-3 py-2 rounded-md text-[13px] font-medium text-zinc-600 hover:text-zinc-950 hover:bg-zinc-200/50 transition cursor-pointer">
+                        <i data-lucide="receipt" class="w-4 h-4 shrink-0"></i>
+                        <span class="nhan_menu whitespace-nowrap">Bán hàng & Hóa đơn</span>
+                    </button>
+
+                    <button data-trang="sanpham" data-tieude="Sản phẩm & Danh mục" class="muc_menu w-full flex items-center gap-2.5 px-3 py-2 rounded-md text-[13px] font-medium text-zinc-600 hover:text-zinc-950 hover:bg-zinc-200/50 transition cursor-pointer">
+                        <i data-lucide="package" class="w-4 h-4 shrink-0"></i>
+                        <span class="nhan_menu whitespace-nowrap">Sản phẩm & Danh mục</span>
+                    </button>
+
+                    <button data-trang="khohang" data-tieude="Nhập kho & Nhà cung cấp" class="muc_menu w-full flex items-center gap-2.5 px-3 py-2 rounded-md text-[13px] font-medium text-zinc-600 hover:text-zinc-950 hover:bg-zinc-200/50 transition cursor-pointer">
+                        <i data-lucide="archive" class="w-4 h-4 shrink-0"></i>
+                        <span class="nhan_menu whitespace-nowrap">Nhập kho & NCC</span>
+                    </button>
+
+                    <button data-trang="khachhang" data-tieude="Quản lý Khách hàng" class="muc_menu w-full flex items-center gap-2.5 px-3 py-2 rounded-md text-[13px] font-medium text-zinc-600 hover:text-zinc-950 hover:bg-zinc-200/50 transition cursor-pointer">
+                        <i data-lucide="users" class="w-4 h-4 shrink-0"></i>
+                        <span class="nhan_menu whitespace-nowrap">Quản lý Khách hàng</span>
+                    </button>
+
+                    <button data-trang="thongke" data-quyen="admin" data-tieude="Thống kê & Báo cáo" class="muc_menu w-full flex items-center gap-2.5 px-3 py-2 rounded-md text-[13px] font-medium text-zinc-600 hover:text-zinc-950 hover:bg-zinc-200/50 transition cursor-pointer">
+                        <i data-lucide="bar-chart-2" class="w-4 h-4 shrink-0"></i>
+                        <span class="nhan_menu whitespace-nowrap">Thống kê & Báo cáo</span>
+                    </button>
+
+                    <button data-trang="taikhoan" data-quyen="admin" data-tieude="Tài khoản & Phân quyền" class="muc_menu w-full flex items-center gap-2.5 px-3 py-2 rounded-md text-[13px] font-medium text-zinc-600 hover:text-zinc-950 hover:bg-zinc-200/50 transition cursor-pointer">
+                        <i data-lucide="shield" class="w-4 h-4 shrink-0"></i>
+                        <span class="nhan_menu whitespace-nowrap">Tài khoản & Phân quyền</span>
+                    </button>
+                </nav>
+            </div>
+
+            <div class="p-2.5 border-t border-zinc-200/80">
+                <button id="nutdangxuat" data-tieude="Đăng xuất" class="muc_menu w-full flex items-center gap-2.5 px-3 py-2 rounded-md text-[13px] font-medium text-zinc-500 hover:text-red-600 hover:bg-zinc-200/50 transition cursor-pointer">
+                    <i data-lucide="log-out" class="w-4 h-4 shrink-0"></i>
+                    <span class="nhan_menu whitespace-nowrap">Đăng xuất</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- VÙNG NỘI DUNG CHÍNH -->
+        <div class="flex-1 flex flex-col min-w-0 bg-white overflow-hidden">
+            <header class="h-14 px-6 border-b border-zinc-200/80 flex items-center justify-between shrink-0 bg-white">
+                <div class="flex items-center gap-3">
+                    <button id="nutmenumobile" class="md:hidden p-1.5 rounded-md text-zinc-600 hover:bg-zinc-100">
+                        <i data-lucide="menu" class="w-4 h-4"></i>
+                    </button>
+                    <h2 id="tieudetrang" class="text-sm font-semibold text-zinc-950">Bảng điều khiển</h2>
+                    <span class="text-zinc-300 hidden sm:inline">/</span>
+                    <span id="donghothucte" class="text-xs text-zinc-400 hidden sm:inline so_thang_hang"></span>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <div class="text-right hidden sm:block">
+                        <p id="tennguoidung" class="text-xs font-medium text-zinc-900 leading-none"></p>
+                        <p id="vaitronguoidung" class="text-[11px] text-zinc-400 mt-1 leading-none"></p>
+                    </div>
+                    <div id="chucaidau" class="w-8 h-8 rounded-full bg-zinc-100 border border-zinc-200 text-zinc-800 flex items-center justify-center text-xs font-semibold">
+                        S
+                    </div>
+                </div>
+            </header>
+
+            <main class="flex-1 overflow-y-auto p-6 bg-[#FAFAFA]/60">
+
+                <!-- 1. TỔNG QUAN / BẢNG ĐIỀU KHIỂN -->
+                <section id="trang_tongquan" class="phan_he_trang max-w-7xl mx-auto space-y-6 khung_xuat_hien">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-white p-5 rounded-xl border border-zinc-200/80 flex flex-col justify-between">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-medium text-zinc-500">Doanh thu hôm nay</span>
+                                <i data-lucide="wallet" class="w-4 h-4 text-zinc-400"></i>
+                            </div>
+                            <p id="chiso_doanhthungay" class="text-2xl font-semibold text-zinc-950 mt-2.5 tracking-tight so_thang_hang">0 ₫</p>
+                            <div class="flex items-center justify-between gap-2 mt-1.5">
+                                <p id="chuthich_doanhthungay" class="text-[11px] text-zinc-400">Phát sinh trong ngày</p>
+                                <span id="sosanh_doanhthu_homqua" class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 so_thang_hang shrink-0"></span>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-xl border border-zinc-200/80 flex flex-col justify-between">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-medium text-zinc-500">Hóa đơn hôm nay</span>
+                                <i data-lucide="file-text" class="w-4 h-4 text-zinc-400"></i>
+                            </div>
+                            <p id="chiso_hoadonngay" class="text-2xl font-semibold text-zinc-950 mt-2.5 tracking-tight so_thang_hang">0</p>
+                            <p class="text-[11px] text-zinc-400 mt-1.5">Đơn hàng đã thanh toán</p>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-xl border border-zinc-200/80 flex flex-col justify-between">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-medium text-zinc-500">Công nợ</span>
+                                <button type="button" id="nutchedo_congno" onclick="doichedocongno()" class="px-2 py-0.5 text-[11px] font-semibold rounded border border-zinc-300 bg-zinc-100 hover:bg-zinc-200 text-zinc-900 transition cursor-pointer">
+                                    Nhà cung cấp
+                                </button>
+                            </div>
+                            <p id="chiso_congno" class="text-2xl font-semibold text-zinc-950 mt-2.5 tracking-tight so_thang_hang">0 ₫</p>
+                            <p id="chuthich_congno" class="text-[11px] text-zinc-400 mt-1.5">Tiền mình nợ nhà cung cấp</p>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-xl border border-zinc-200/80 cursor-pointer hover:border-zinc-300 transition flex flex-col justify-between" onclick="chuyentrang('khohang')">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-medium text-zinc-500">Sắp hết hàng</span>
+                                <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-500"></i>
+                            </div>
+                            <p id="chiso_saphethang" class="text-2xl font-semibold text-zinc-950 mt-2.5 tracking-tight so_thang_hang">0</p>
+                            <p class="text-[11px] text-zinc-400 mt-1.5">Mẫu có tồn kho &le; 5</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="lg:col-span-2 bg-white p-5 rounded-xl border border-zinc-200/80 flex flex-col justify-between">
+                            <div class="flex items-center justify-between gap-3 mb-4">
+                                <div>
+                                    <h3 id="tieudebieudodoanhthu" class="text-sm font-semibold text-zinc-950">Biểu đồ doanh thu 7 ngày gần nhất</h3>
+                                    <p class="text-xs text-zinc-400 mt-0.5">Tự động co giãn trục chia theo quy mô doanh số</p>
+                                </div>
+                                <div class="inline-flex items-center p-0.5 rounded-md bg-zinc-100 border border-zinc-200/80 shrink-0">
+                                    <button type="button" id="nutky_7ngay" onclick="chonkydoanhthu('7ngay')" class="px-2.5 py-1 text-[11px] font-semibold rounded bg-zinc-900 text-white cursor-pointer">
+                                        7 ngày
+                                    </button>
+                                    <button type="button" id="nutky_1thang" onclick="chonkydoanhthu('1thang')" class="px-2.5 py-1 text-[11px] font-medium rounded text-zinc-600 hover:text-zinc-950 cursor-pointer">
+                                        1 tháng
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="relative h-60 w-full">
+                                <canvas id="bieudodoanhthu7ngay"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-xl border border-zinc-200/80 flex flex-col justify-between">
+                            <div class="mb-4">
+                                <h3 class="text-sm font-semibold text-zinc-950">Tỷ trọng theo danh mục</h3>
+                                <p class="text-xs text-zinc-400 mt-0.5">Phân bổ doanh số bán hàng</p>
+                            </div>
+                            <div class="relative h-44 w-full flex items-center justify-center">
+                                <canvas id="bieudotytrongdanhmuc"></canvas>
+                            </div>
+                            <div id="chuthichdanhmuc" class="mt-4 space-y-2 border-t border-zinc-100 pt-3"></div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="bg-white rounded-xl border border-zinc-200/80 overflow-hidden">
+                            <div class="px-5 py-4 border-b border-zinc-100 flex items-center justify-between">
+                                <h3 class="text-sm font-semibold text-zinc-950">Giao dịch gần đây</h3>
+                                <button type="button" onclick="chuyentrang('banhang')" class="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold transition cursor-pointer">
+                                    Tạo hóa đơn &rarr;
+                                </button>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse">
+                                    <thead>
+                                        <tr class="border-b border-zinc-100 text-[11px] font-medium text-zinc-400 uppercase tracking-wider">
+                                            <th class="py-3 px-4">Mã HĐ</th>
+                                            <th class="py-3 px-4">Khách hàng</th>
+                                            <th class="py-3 px-4">Ngày lập</th>
+                                            <th class="py-3 px-4 text-right">Tổng tiền</th>
+                                            <th class="py-3 px-4">Trạng thái</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="banggiaodichganday" class="divide-y divide-zinc-100 text-[13px]"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl border border-zinc-200/80 overflow-hidden">
+                            <div class="px-5 py-4 border-b border-zinc-100 flex items-center justify-between">
+                                <h3 class="text-sm font-semibold text-zinc-950">Sắp hết hàng (Tồn &le; 5)</h3>
+                                <button type="button" onclick="chuyentrang('khohang')" class="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold transition cursor-pointer">
+                                    Nhập kho &rarr;
+                                </button>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse">
+                                    <thead>
+                                        <tr class="border-b border-zinc-100 text-[11px] font-medium text-zinc-400 uppercase tracking-wider">
+                                            <th class="py-3 px-4">Mã SP</th>
+                                            <th class="py-3 px-4">Tên thiết bị</th>
+                                            <th class="py-3 px-4">Danh mục</th>
+                                            <th class="py-3 px-4 text-right">Tồn kho</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="bangcanhbaoton" class="divide-y divide-zinc-100 text-[13px]"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. BÁN HÀNG & HÓA ĐƠN -->
+                <section id="trang_banhang" class="phan_he_trang hidden max-w-7xl mx-auto space-y-6 khung_xuat_hien">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-5 bg-white p-5 rounded-xl border border-zinc-200/80 space-y-4">
+                            <h3 class="text-sm font-semibold text-zinc-950">Lập hóa đơn mới</h3>
+
+                            <div>
+                                <label class="block text-xs font-medium text-zinc-600 mb-1.5">Khách hàng</label>
+                                <select id="chonkhachhang_hd" class="w-full px-3 py-2 text-sm bg-white border border-zinc-200 rounded-lg focus:outline-none focus:border-zinc-900"></select>
+                            </div>
+
+                            <div class="grid grid-cols-12 gap-2">
+                                <div class="col-span-8">
+                                    <label class="block text-xs font-medium text-zinc-600 mb-1.5">Chọn thiết bị</label>
+                                    <select id="chonsanpham_hd" class="w-full px-3 py-2 text-sm bg-white border border-zinc-200 rounded-lg focus:outline-none focus:border-zinc-900"></select>
+                                </div>
+                                <div class="col-span-4">
+                                    <label class="block text-xs font-medium text-zinc-600 mb-1.5">Số lượng</label>
+                                    <input type="number" id="soluong_hd" value="1" min="1" class="w-full px-3 py-2 text-sm bg-white border border-zinc-200 rounded-lg focus:outline-none focus:border-zinc-900">
+                                </div>
+                            </div>
+
+                            <button type="button" id="nutthemvaogio" class="w-full py-2 px-3 bg-zinc-100 hover:bg-zinc-200/80 text-zinc-900 text-xs font-medium rounded-lg transition cursor-pointer">
+                                + Thêm vào danh sách mua
+                            </button>
+
+                            <div class="border border-zinc-100 rounded-lg overflow-hidden">
+                                <table class="w-full text-left text-xs">
+                                    <thead class="bg-zinc-50 text-zinc-500 border-b border-zinc-100">
+                                        <tr>
+                                            <th class="py-2 px-3">Thiết bị</th>
+                                            <th class="py-2 px-2 text-center">SL</th>
+                                            <th class="py-2 px-3 text-right">Thành tiền</th>
+                                            <th class="py-2 px-2"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="danhsachgiohang" class="divide-y divide-zinc-100">
+                                        <tr><td colspan="4" class="py-4 text-center text-zinc-400">Chưa có thiết bị nào</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="pt-2 border-t border-zinc-100 flex items-center justify-between">
+                                <span class="text-xs font-medium text-zinc-500">Tổng thanh toán</span>
+                                <span id="tongtienhoadon" class="text-lg font-semibold text-zinc-950 so_thang_hang">0 ₫</span>
+                            </div>
+
+                            <button type="button" id="nutluuhoadon" class="w-full py-2.5 px-4 bg-zinc-900 hover:bg-zinc-800 text-white text-sm font-medium rounded-lg transition cursor-pointer">
+                                Xác nhận thanh toán & Xuất hóa đơn
+                            </button>
+                        </div>
+
+                        <div class="lg:col-span-7 bg-white rounded-xl border border-zinc-200/80 overflow-hidden">
+                            <div class="px-5 py-4 border-b border-zinc-100 flex flex-wrap items-center justify-between gap-3">
+                                <h3 class="text-sm font-semibold text-zinc-950">Danh sách hóa đơn</h3>
+                                <input type="text" id="timkiemhoadon" placeholder="Tìm mã HĐ hoặc tên khách..." class="px-3 py-1.5 text-xs bg-zinc-50 border border-zinc-200 rounded-lg focus:outline-none focus:border-zinc-900 w-56">
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse">
+                                    <thead>
+                                        <tr class="border-b border-zinc-100 text-[11px] font-medium text-zinc-400 uppercase">
+                                            <th class="py-3 px-4">Mã HĐ</th>
+                                            <th class="py-3 px-4">Khách hàng</th>
+                                            <th class="py-3 px-4">NV lập</th>
+                                            <th class="py-3 px-4">Ngày lập</th>
+                                            <th class="py-3 px-4 text-right">Tổng tiền</th>
+                                            <th class="py-3 px-4 text-center">Chi tiết</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="banglichsuhoadon" class="divide-y divide-zinc-100 text-[13px]"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. SẢN PHẨM & DANH MỤC -->
+                <section id="trang_sanpham" class="phan_he_trang hidden max-w-7xl mx-auto space-y-5 khung_xuat_hien">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <input type="text" id="timkiemsanpham" placeholder="Tìm mã SP hoặc tên thiết bị..." class="px-3.5 py-2 text-xs bg-white border border-zinc-200 rounded-lg focus:outline-none focus:border-zinc-900 w-64">
+                            <select id="locdanhmuc" class="px-3 py-2 text-xs bg-white border border-zinc-200 rounded-lg focus:outline-none focus:border-zinc-900"></select>
+                        </div>
+                        <button type="button" onclick="momodalsanpham()" class="px-4 py-2 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-medium rounded-lg transition cursor-pointer">
+                            + Thêm sản phẩm
+                        </button>
+                    </div>
+
+                    <div class="bg-white rounded-xl border border-zinc-200/80 overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="border-b border-zinc-100 text-[11px] font-medium text-zinc-400 uppercase">
+                                        <th class="py-3 px-4">Mã SP</th>
+                                        <th class="py-3 px-4">Tên thiết bị</th>
+                                        <th class="py-3 px-4">Danh mục</th>
+                                        <th class="py-3 px-4">ĐVT</th>
+                                        <th class="py-3 px-4 text-right">Giá nhập</th>
+                                        <th class="py-3 px-4 text-right">Giá bán</th>
+                                        <th class="py-3 px-4 text-right">Tồn kho</th>
+                                        <th class="py-3 px-4 text-center">Bảo hành</th>
+                                        <th class="py-3 px-4 text-center">Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="bangsanpham" class="divide-y divide-zinc-100 text-[13px]"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. NHẬP KHO & NHÀ CUNG CẤP -->
+                <section id="trang_khohang" class="phan_he_trang hidden max-w-7xl mx-auto space-y-6 khung_xuat_hien">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-4 bg-white p-5 rounded-xl border border-zinc-200/80 space-y-4">
+                            <h3 class="text-sm font-semibold text-zinc-950">Lập phiếu nhập kho</h3>
+                            <form id="bieumaunhapkho" class="space-y-3.5">
+                                <div>
+                                    <label class="block text-xs font-medium text-zinc-600 mb-1">Nhà cung cấp</label>
+                                    <select id="chonnhacungcap_nhap" class="w-full px-3 py-2 text-sm bg-white border border-zinc-200 rounded-lg focus:outline-none focus:border-zinc-900"></select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-zinc-600 mb-1">Thiết bị nhập</label>
+                                    <select id="chonsanpham_nhap" class="w-full px-3 py-2 text-sm bg-white border border-zinc-200 rounded-lg focus:outline-none focus:border-zinc-900"></select>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <div>
+                                        <label class="block text-xs font-medium text-zinc-600 mb-1">Số lượng nhập</label>
+                                        <input type="number" id="soluong_nhap" min="1" value="5" required class="w-full px-3 py-2 text-sm bg-white border border-zinc-200 rounded-lg focus:outline-none focus:border-zinc-900">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-medium text-zinc-600 mb-1">Đơn giá nhập (₫)</label>
+                                        <input type="number" id="dongia_nhap" min="1000" step="1000" required class="w-full px-3 py-2 text-sm bg-white border border-zinc-200 rounded-lg focus:outline-none focus:border-zinc-900">
+                                    </div>
+                                </div>
+                                <button type="submit" class="w-full py-2.5 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-medium rounded-lg transition cursor-pointer">
+                                    Lưu phiếu nhập & Cộng tồn kho
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="lg:col-span-8 space-y-6">
+                            <div class="bg-white rounded-xl border border-zinc-200/80 overflow-hidden">
+                                <div class="px-5 py-4 border-b border-zinc-100">
+                                    <h3 class="text-sm font-semibold text-zinc-950">Lịch sử phiếu nhập kho</h3>
+                                </div>
+                                <div class="overflow-x-auto">
+                                    <table class="w-full text-left border-collapse">
+                                        <thead>
+                                            <tr class="border-b border-zinc-100 text-[11px] font-medium text-zinc-400 uppercase">
+                                                <th class="py-3 px-4">Mã PN</th>
+                                                <th class="py-3 px-4">Nhà cung cấp</th>
+                                                <th class="py-3 px-4">Thiết bị nhập</th>
+                                                <th class="py-3 px-4 text-right">SL</th>
+                                                <th class="py-3 px-4 text-right">Tổng tiền nhập</th>
+                                                <th class="py-3 px-4">Ngày nhập</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="banglichsunhapkho" class="divide-y divide-zinc-100 text-[13px]"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="bg-white rounded-xl border border-zinc-200/80 overflow-hidden">
+                                <div class="px-5 py-4 border-b border-zinc-100">
+                                    <h3 class="text-sm font-semibold text-zinc-950">Danh bạ Nhà cung cấp</h3>
+                                </div>
+                                <div class="overflow-x-auto">
+                                    <table class="w-full text-left border-collapse">
+                                        <thead>
+                                            <tr class="border-b border-zinc-100 text-[11px] font-medium text-zinc-400 uppercase">
+                                                <th class="py-3 px-4">Mã NCC</th>
+                                                <th class="py-3 px-4">Tên nhà cung cấp</th>
+                                                <th class="py-3 px-4">Số điện thoại</th>
+                                                <th class="py-3 px-4">Địa chỉ</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="bangnhacungcap" class="divide-y divide-zinc-100 text-[13px]"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. QUẢN LÝ KHÁCH HÀNG -->
+                <section id="trang_khachhang" class="phan_he_trang hidden max-w-7xl mx-auto space-y-6 khung_xuat_hien">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-4 bg-white p-5 rounded-xl border border-zinc-200/80 space-y-4">
+                            <h3 class="text-sm font-semibold text-zinc-950">Thêm khách hàng mới</h3>
+                            <form id="bieumaukhachhang" class="space-y-3.5">
+                                <div>
+                                    <label class="block text-xs font-medium text-zinc-600 mb-1">Họ và tên</label>
+                                    <input type="text" id="tenkhachhang_moi" required placeholder="Nhập họ tên khách hàng" class="w-full px-3 py-2 text-sm bg-white border border-zinc-200 rounded-lg focus:outline-none focus:border-zinc-900">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-zinc-600 mb-1">Số điện thoại</label>
+                                    <input type="text" id="sdtkhachhang_moi" required placeholder="09xxxxxxxx" class="w-full px-3 py-2 text-sm bg-white border border-zinc-200 rounded-lg focus:outline-none focus:border-zinc-900">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-zinc-600 mb-1">Địa chỉ</label>
+                                    <input type="text" id="diachikhachhang_moi" required placeholder="Tỉnh / Thành phố" class="w-full px-3 py-2 text-sm bg-white border border-zinc-200 rounded-lg focus:outline-none focus:border-zinc-900">
+                                </div>
+                                <button type="submit" class="w-full py-2.5 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-medium rounded-lg transition cursor-pointer">
+                                    Lưu hồ sơ khách hàng
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="lg:col-span-8 bg-white rounded-xl border border-zinc-200/80 overflow-hidden">
+                            <div class="px-5 py-4 border-b border-zinc-100">
+                                <h3 class="text-sm font-semibold text-zinc-950">Danh bạ khách hàng & Bảo hành</h3>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse">
+                                    <thead>
+                                        <tr class="border-b border-zinc-100 text-[11px] font-medium text-zinc-400 uppercase">
+                                            <th class="py-3 px-4">Mã KH</th>
+                                            <th class="py-3 px-4">Họ và tên</th>
+                                            <th class="py-3 px-4">Số điện thoại</th>
+                                            <th class="py-3 px-4">Địa chỉ</th>
+                                            <th class="py-3 px-4 text-right">Tổng chi tiêu</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="bangkhachhang" class="divide-y divide-zinc-100 text-[13px]"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6. THỐNG KÊ & BÁO CÁO -->
+                <section id="trang_thongke" class="phan_he_trang hidden max-w-7xl mx-auto space-y-6 khung_xuat_hien">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-white p-5 rounded-xl border border-zinc-200/80">
+                            <span class="text-xs font-medium text-zinc-500">Tổng doanh thu lũy kế</span>
+                            <p id="tk_tongdoanhthu" class="text-2xl font-semibold text-zinc-950 mt-2 tracking-tight so_thang_hang">0 ₫</p>
+                            <p class="text-[11px] text-zinc-400 mt-1">Toàn bộ hóa đơn đã thanh toán</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl border border-zinc-200/80">
+                            <span class="text-xs font-medium text-zinc-500">Tổng số hóa đơn</span>
+                            <p id="tk_tonghoadon" class="text-2xl font-semibold text-zinc-950 mt-2 tracking-tight so_thang_hang">0</p>
+                            <p class="text-[11px] text-zinc-400 mt-1">Lịch sử giao dịch toàn hệ thống</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl border border-zinc-200/80">
+                            <span class="text-xs font-medium text-zinc-500">Tổng tồn kho hiện tại</span>
+                            <p id="tk_tongtonkho" class="text-2xl font-semibold text-zinc-950 mt-2 tracking-tight so_thang_hang">0</p>
+                            <p class="text-[11px] text-zinc-400 mt-1">Thiết bị sẵn sàng trong kho</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl border border-zinc-200/80">
+                            <span class="text-xs font-medium text-zinc-500">Tổng khách hàng</span>
+                            <p id="tk_tongkhachhang" class="text-2xl font-semibold text-zinc-950 mt-2 tracking-tight so_thang_hang">0</p>
+                            <p class="text-[11px] text-zinc-400 mt-1">Hồ sơ lưu trữ trên hệ thống</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="bg-white p-5 rounded-xl border border-zinc-200/80">
+                            <div class="mb-4">
+                                <h3 class="text-sm font-semibold text-zinc-950">Biểu đồ xu hướng doanh thu</h3>
+                                <p class="text-xs text-zinc-400 mt-0.5">Biến động doanh số bán hàng 7 ngày qua</p>
+                            </div>
+                            <div class="relative h-64 w-full">
+                                <canvas id="bieudoxuhuongthang"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-xl border border-zinc-200/80">
+                            <div class="mb-4">
+                                <h3 class="text-sm font-semibold text-zinc-950">So sánh doanh số theo nhóm thiết bị</h3>
+                                <p class="text-xs text-zinc-400 mt-0.5">Xếp hạng nhóm sản phẩm đóng góp doanh thu cao nhất</p>
+                            </div>
+                            <div class="relative h-64 w-full">
+                                <canvas id="bieudotopsanpham"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl border border-zinc-200/80 overflow-hidden">
+                        <div class="px-5 py-4 border-b border-zinc-100">
+                            <h3 class="text-sm font-semibold text-zinc-950">Báo cáo chi tiết doanh thu theo danh mục</h3>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="border-b border-zinc-100 text-[11px] font-medium text-zinc-400 uppercase">
+                                        <th class="py-3 px-4">Mã DM</th>
+                                        <th class="py-3 px-4">Tên danh mục</th>
+                                        <th class="py-3 px-4 text-right">Số lượng bán</th>
+                                        <th class="py-3 px-4 text-right">Doanh thu</th>
+                                        <th class="py-3 px-4 text-right">Tỷ trọng</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="bangchitietthongke" class="divide-y divide-zinc-100 text-[13px]"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 7. TÀI KHOẢN & PHÂN QUYỀN -->
+                <section id="trang_taikhoan" class="phan_he_trang hidden max-w-5xl mx-auto space-y-6 khung_xuat_hien">
+                    <div class="bg-white rounded-xl border border-zinc-200/80 overflow-hidden">
+                        <div class="px-5 py-4 border-b border-zinc-100">
+                            <h3 class="text-sm font-semibold text-zinc-950">Danh sách tài khoản nhân sự</h3>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="border-b border-zinc-100 text-[11px] font-medium text-zinc-400 uppercase">
+                                        <th class="py-3 px-4">Mã NV</th>
+                                        <th class="py-3 px-4">Tên đăng nhập</th>
+                                        <th class="py-3 px-4">Họ và tên</th>
+                                        <th class="py-3 px-4">Số điện thoại</th>
+                                        <th class="py-3 px-4">Quyền hạn</th>
+                                        <th class="py-3 px-4">Trạng thái</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="bangtaikhoan" class="divide-y divide-zinc-100 text-[13px]"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- MODAL THÊM / SỬA SẢN PHẨM -->
+    <div id="modalsanpham" class="fixed inset-0 bg-zinc-950/30 backdrop-blur-[1px] hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-xl border border-zinc-200 w-full max-w-md p-6 space-y-4 shadow-lg">
+            <div class="flex items-center justify-between">
+                <h3 id="tieudemodalsanpham" class="text-sm font-semibold text-zinc-950">Thêm sản phẩm mới</h3>
+                <button type="button" onclick="dongmodalsanpham()" class="text-zinc-400 hover:text-zinc-700 cursor-pointer">&times;</button>
+            </div>
+            <form id="bieumausanpham" class="space-y-3">
+                <input type="hidden" id="masanpham_sua">
+                <div>
+                    <label class="block text-xs font-medium text-zinc-600 mb-1">Tên thiết bị</label>
+                    <input type="text" id="tensanpham_nhap" required class="w-full px-3 py-2 text-sm border border-zinc-200 rounded-lg focus:outline-none focus:border-zinc-900">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-zinc-600 mb-1">Danh mục</label>
+                        <select id="danhmucsanpham_nhap" class="w-full px-3 py-2 text-sm border border-zinc-200 rounded-lg focus:outline-none focus:border-zinc-900"></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-zinc-600 mb-1">Đơn vị tính</label>
+                        <input type="text" id="donvi_nhap" value="Bộ" required class="w-full px-3 py-2 text-sm border border-zinc-200 rounded-lg focus:outline-none focus:border-zinc-900">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-zinc-600 mb-1">Giá nhập (VNĐ)</label>
+                        <input type="number" id="gianhap_nhap" required min="1000" step="1000" class="w-full px-3 py-2 text-sm border border-zinc-200 rounded-lg focus:outline-none focus:border-zinc-900">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-zinc-600 mb-1">Giá bán (VNĐ)</label>
+                        <input type="number" id="giaban_nhap" required min="1000" step="1000" class="w-full px-3 py-2 text-sm border border-zinc-200 rounded-lg focus:outline-none focus:border-zinc-900">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-zinc-600 mb-1">Tồn kho</label>
+                        <input type="number" id="tonkhobandau_nhap" required min="0" value="10" class="w-full px-3 py-2 text-sm border border-zinc-200 rounded-lg focus:outline-none focus:border-zinc-900">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-zinc-600 mb-1">Bảo hành (tháng)</label>
+                        <input type="number" id="baohanh_nhap" required min="0" value="24" class="w-full px-3 py-2 text-sm border border-zinc-200 rounded-lg focus:outline-none focus:border-zinc-900">
+                    </div>
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="dongmodalsanpham()" class="px-3.5 py-2 text-xs font-medium text-zinc-600 hover:bg-zinc-100 rounded-lg cursor-pointer">Hủy</button>
+                    <button type="submit" class="px-4 py-2 text-xs font-medium bg-zinc-900 text-white rounded-lg hover:bg-zinc-800 cursor-pointer">Lưu thiết bị</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="hopthongbao" class="fixed bottom-5 right-5 bg-zinc-900 text-white text-xs font-medium px-4 py-3 rounded-lg shadow-lg translate-y-20 opacity-0 transition-all duration-200 z-50"></div>
+
+    <script src="js/dulieumau.js"></script>
+    <script src="tongquan/tongquan.js"></script>
+    <script src="banhang/banhang.js"></script>
+    <script src="sanpham/sanpham.js"></script>
+    <script src="khohang/khohang.js"></script>
+    <script src="khachhang/khachhang.js"></script>
+    <script src="thongke/thongke.js"></script>
+    <script src="taikhoan/taikhoan.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

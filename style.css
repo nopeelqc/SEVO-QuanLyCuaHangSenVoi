@@ -1,0 +1,108 @@
+:root {
+    --fontchinh: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: var(--fontchinh);
+}
+
+.so_thang_hang {
+    font-variant-numeric: tabular-nums;
+}
+
+@keyframes xuathiennhe {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.khung_xuat_hien {
+    animation: xuathiennhe 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.thanh_ben {
+    transition: width 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.thanh_ben.da_thu_gon {
+    width: 4rem;
+}
+
+.thanh_ben.da_thu_gon .khung_logo_thanh_ben {
+    display: none;
+}
+
+.thanh_ben.da_thu_gon .dau_thanh_ben {
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.thanh_ben.da_thu_gon .nhan_menu {
+    display: none;
+}
+
+.thanh_ben.da_thu_gon .muc_menu {
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
+    position: relative;
+}
+
+.thanh_ben.da_thu_gon .muc_menu::after {
+    content: attr(data-tieude);
+    position: absolute;
+    left: calc(100% + 10px);
+    top: 50%;
+    transform: translateY(-50%) translateX(-4px);
+    background-color: #18181b;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    padding: 7px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+    z-index: 50;
+}
+
+.thanh_ben.da_thu_gon .muc_menu:hover::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-50%) translateX(0);
+}
+
+.muc_menu.dang_chon {
+    background-color: #f4f4f5;
+    color: #09090b;
+    font-weight: 600;
+}
+
+::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #e4e4e7;
+    border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a1a1aa;
+}
