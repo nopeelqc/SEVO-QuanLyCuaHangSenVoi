@@ -17,12 +17,13 @@
     justify-content: center;
 }
 
+/* Nền liền mạch đồng nhất, không tách thành các thẻ bo góc rời rạc */
 body > div > div > main {
     background-color: #ffffff;
     padding: 0;
 }
 
-#trang_tongquan {
+#trang_tongquan:not(.hidden) {
     display: flex;
     flex-direction: column;
     gap: 0;

@@ -72,7 +72,7 @@ function capnhatbieudotongquan(csdl, kyDoanhThu = '7ngay', thongKeDanhMuc = null
     const tieudeBieuDo = document.getElementById('tieudebieudodoanhthu');
     if (tieudeBieuDo) {
         tieudeBieuDo.textContent = kyDoanhThu === '1thang'
-            ? 'Biểu đồ doanh thu 1 tháng gần nhất'
+            ? 'Biểu đồ doanh thu 30 ngày gần nhất'
             : 'Biểu đồ doanh thu 7 ngày gần nhất';
     }
 
@@ -88,7 +88,7 @@ function capnhatbieudotongquan(csdl, kyDoanhThu = '7ngay', thongKeDanhMuc = null
                     data: giatriNgay,
                     backgroundColor: '#18181b',
                     hoverBackgroundColor: '#3f3f46',
-                    borderRadius: 6,
+                    borderRadius: 0,
                     maxBarThickness: soNgay === 30 ? 16 : 32
                 }]
             },
