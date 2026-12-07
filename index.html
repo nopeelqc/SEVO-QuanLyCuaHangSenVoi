@@ -22,7 +22,6 @@
 <body class="bg-white text-zinc-950 antialiased overflow-hidden">
 
     <div class="flex h-screen w-screen overflow-hidden">
-        <!-- THANH BÊN TRÁI -->
         <aside id="thanhben" class="thanh_ben w-60 bg-[#FAFAFA] border-r border-zinc-200/80 flex flex-col justify-between shrink-0 z-30">
             <div>
                 <div class="dau_thanh_ben h-14 px-4 flex items-center justify-between">
@@ -84,7 +83,6 @@
             </div>
         </aside>
 
-        <!-- VÙNG NỘI DUNG CHÍNH -->
         <div class="flex-1 flex flex-col min-w-0 bg-white overflow-hidden">
             <header class="h-14 px-6 border-b border-zinc-200/80 flex items-center justify-between shrink-0 bg-white">
                 <div class="flex items-center gap-3">
@@ -109,7 +107,6 @@
 
             <main class="flex-1 overflow-y-auto p-6 bg-[#FAFAFA]/60">
 
-                <!-- 1. TỔNG QUAN / BẢNG ĐIỀU KHIỂN -->
                 <section id="trang_tongquan" class="phan_he_trang max-w-7xl mx-auto space-y-6 khung_xuat_hien">
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                         <div class="bg-white p-5 rounded-xl border border-zinc-200/80 flex flex-col justify-between">
@@ -235,7 +232,6 @@
                     </div>
                 </section>
 
-                <!-- 2. BÁN HÀNG & HÓA ĐƠN -->
                 <section id="trang_banhang" class="phan_he_trang hidden max-w-7xl mx-auto space-y-6 khung_xuat_hien">
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                         <div class="lg:col-span-5 bg-white p-5 rounded-xl border border-zinc-200/80 space-y-4">
@@ -311,7 +307,6 @@
                     </div>
                 </section>
 
-                <!-- 3. SẢN PHẨM & DANH MỤC -->
                 <section id="trang_sanpham" class="phan_he_trang hidden max-w-7xl mx-auto space-y-5 khung_xuat_hien">
                     <div class="flex flex-wrap items-center justify-between gap-3">
                         <div class="flex flex-wrap items-center gap-2.5">
@@ -345,7 +340,6 @@
                     </div>
                 </section>
 
-                <!-- 4. NHẬP KHO & NHÀ CUNG CẤP -->
                 <section id="trang_khohang" class="phan_he_trang hidden max-w-7xl mx-auto space-y-6 khung_xuat_hien">
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                         <div class="lg:col-span-4 bg-white p-5 rounded-xl border border-zinc-200/80 space-y-4">
@@ -419,7 +413,6 @@
                     </div>
                 </section>
 
-                <!-- 5. QUẢN LÝ KHÁCH HÀNG -->
                 <section id="trang_khachhang" class="phan_he_trang hidden max-w-7xl mx-auto space-y-6 khung_xuat_hien">
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                         <div class="lg:col-span-4 bg-white p-5 rounded-xl border border-zinc-200/80 space-y-4">
@@ -465,7 +458,6 @@
                     </div>
                 </section>
 
-                <!-- 6. THỐNG KÊ & BÁO CÁO -->
                 <section id="trang_thongke" class="phan_he_trang hidden max-w-7xl mx-auto space-y-6 khung_xuat_hien">
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                         <div class="bg-white p-5 rounded-xl border border-zinc-200/80">
@@ -533,7 +525,6 @@
                     </div>
                 </section>
 
-                <!-- 7. TÀI KHOẢN & PHÂN QUYỀN -->
                 <section id="trang_taikhoan" class="phan_he_trang hidden max-w-5xl mx-auto space-y-6 khung_xuat_hien">
                     <div class="bg-white rounded-xl border border-zinc-200/80 overflow-hidden">
                         <div class="px-5 py-4 border-b border-zinc-100">
@@ -561,7 +552,6 @@
         </div>
     </div>
 
-    <!-- MODAL THÊM / SỬA SẢN PHẨM -->
     <div id="modalsanpham" class="fixed inset-0 bg-zinc-950/30 backdrop-blur-[1px] hidden items-center justify-center z-50 p-4">
         <div class="bg-white rounded-xl border border-zinc-200 w-full max-w-md p-6 space-y-4 shadow-lg">
             <div class="flex items-center justify-between">
