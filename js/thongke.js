@@ -3,6 +3,7 @@ let bieudoTopSanPham = null;
 
 function capnhatbieudothongke(csdl, dulieuthongkedm) {
     if (typeof Chart === 'undefined') return;
+    if (document.getElementById('trang_thongke')?.classList.contains('hidden')) return;
 
     Chart.defaults.font.family = "'Be Vietnam Pro', sans-serif";
     Chart.defaults.color = '#71717a';
@@ -11,8 +12,11 @@ function capnhatbieudothongke(csdl, dulieuthongkedm) {
 
     const ctxXuHuong = document.getElementById('bieudoxuhuongthang');
     if (ctxXuHuong) {
-        if (bieudoXuHuongThang) bieudoXuHuongThang.destroy();
-        bieudoXuHuongThang = new Chart(ctxXuHuong, {
+        if (bieudoXuHuongThang) {
+            bieudoXuHuongThang.data.labels = dl7.nhanNgay;
+            bieudoXuHuongThang.data.datasets[0].data = dl7.giatriNgay;
+            bieudoXuHuongThang.update('none');
+        } else bieudoXuHuongThang = new Chart(ctxXuHuong, {
             type: 'line',
             data: {
                 labels: dl7.nhanNgay,
@@ -47,8 +51,11 @@ function capnhatbieudothongke(csdl, dulieuthongkedm) {
 
     const ctxTopSP = document.getElementById('bieudotopsanpham');
     if (ctxTopSP) {
-        if (bieudoTopSanPham) bieudoTopSanPham.destroy();
-        bieudoTopSanPham = new Chart(ctxTopSP, {
+        if (bieudoTopSanPham) {
+            bieudoTopSanPham.data.labels = dulieuthongkedm.map((t) => t.ten_dm);
+            bieudoTopSanPham.data.datasets[0].data = dulieuthongkedm.map((t) => t.doanh_thu);
+            bieudoTopSanPham.update('none');
+        } else bieudoTopSanPham = new Chart(ctxTopSP, {
             type: 'bar',
             data: {
                 labels: dulieuthongkedm.map((t) => t.ten_dm),
@@ -90,8 +97,6 @@ function renderThongKe(csdl, { dulieuthongkedm }) {
     document.getElementById('tk_tongtonkho').textContent = tongTonKho;
     document.getElementById('tk_tongkhachhang').textContent = csdl.khach_hang.length;
 
-    capnhatbieudothongke(csdl, dulieuthongkedm);
-
     const bangchitiettk = document.getElementById('bangchitietthongke');
     if (bangchitiettk) {
         const tongdttoanbo = dulieuthongkedm.reduce((tong, d) => tong + d.doanh_thu, 0);
@@ -108,4 +113,6 @@ function renderThongKe(csdl, { dulieuthongkedm }) {
             `;
         }).join('');
     }
+
+    capnhatbieudothongke(csdl, dulieuthongkedm);
 }

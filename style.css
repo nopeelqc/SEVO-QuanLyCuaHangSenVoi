@@ -134,3 +134,7 @@ table td + td {
 ::-webkit-scrollbar-thumb:hover {
     background: #a1a1aa;
 }
+
+body:not(.da_tai_xong) main {
+    visibility: hidden;
+}

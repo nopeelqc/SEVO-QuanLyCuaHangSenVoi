@@ -1,5 +1,6 @@
 let bieudoDoanhThuTheoKy = null;
 let bieudoTyTrongDanhMuc = null;
+let kyBieuDoDangVe = null;
 
 function dinhDangNganGon(giatri) {
     if (giatri >= 1000000) {
@@ -62,6 +63,7 @@ function tinhThongKeDanhMuc(csdl) {
 
 function capnhatbieudotongquan(csdl, kyDoanhThu = '7ngay', thongKeDanhMuc = null) {
     if (typeof Chart === 'undefined') return;
+    if (document.getElementById('trang_tongquan')?.classList.contains('hidden')) return;
 
     Chart.defaults.font.family = "'Be Vietnam Pro', sans-serif";
     Chart.defaults.color = '#71717a';
@@ -78,7 +80,13 @@ function capnhatbieudotongquan(csdl, kyDoanhThu = '7ngay', thongKeDanhMuc = null
 
     const ctxDoanhThu = document.getElementById('bieudodoanhthu7ngay');
     if (ctxDoanhThu) {
+        if (bieudoDoanhThuTheoKy && kyBieuDoDangVe === kyDoanhThu) {
+            bieudoDoanhThuTheoKy.data.labels = nhanNgay;
+            bieudoDoanhThuTheoKy.data.datasets[0].data = giatriNgay;
+            bieudoDoanhThuTheoKy.update('none');
+        } else {
         if (bieudoDoanhThuTheoKy) bieudoDoanhThuTheoKy.destroy();
+        kyBieuDoDangVe = kyDoanhThu;
         bieudoDoanhThuTheoKy = new Chart(ctxDoanhThu, {
             type: 'bar',
             data: {
@@ -95,6 +103,10 @@ function capnhatbieudotongquan(csdl, kyDoanhThu = '7ngay', thongKeDanhMuc = null
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
+                animations: {
+                    x: { duration: 0 },
+                    width: { duration: 0 }
+                },
                 plugins: {
                     legend: { display: false },
                     tooltip: {
@@ -126,13 +138,31 @@ function capnhatbieudotongquan(csdl, kyDoanhThu = '7ngay', thongKeDanhMuc = null
                 }
             }
         });
+        }
     }
 
     const dsDanhMuc = thongKeDanhMuc || tinhThongKeDanhMuc(csdl);
     const bangMau = ['#18181b', '#52525b', '#a1a1aa', '#d4d4d8'];
     const ctxTyTrong = document.getElementById('bieudotytrongdanhmuc');
     if (ctxTyTrong) {
-        if (bieudoTyTrongDanhMuc) bieudoTyTrongDanhMuc.destroy();
+        const chuthich = document.getElementById('chuthichdanhmuc');
+        if (chuthich) {
+            chuthich.innerHTML = dsDanhMuc.map((item, idx) => `
+                <div class="flex items-center justify-between text-xs">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${bangMau[idx % bangMau.length]}"></span>
+                        <span class="text-zinc-600">${item.ten_dm}</span>
+                    </div>
+                    <span class="font-semibold text-zinc-900 so_thang_hang">${new Intl.NumberFormat('vi-VN').format(item.doanh_thu)} ₫</span>
+                </div>
+            `).join('');
+        }
+
+        if (bieudoTyTrongDanhMuc) {
+            bieudoTyTrongDanhMuc.data.labels = dsDanhMuc.map((t) => t.ten_dm);
+            bieudoTyTrongDanhMuc.data.datasets[0].data = dsDanhMuc.map((t) => t.doanh_thu);
+            bieudoTyTrongDanhMuc.update('none');
+        } else {
         bieudoTyTrongDanhMuc = new Chart(ctxTyTrong, {
             type: 'doughnut',
             data: {
@@ -161,18 +191,6 @@ function capnhatbieudotongquan(csdl, kyDoanhThu = '7ngay', thongKeDanhMuc = null
                 }
             }
         });
-
-        const chuthich = document.getElementById('chuthichdanhmuc');
-        if (chuthich) {
-            chuthich.innerHTML = dsDanhMuc.map((item, idx) => `
-                <div class="flex items-center justify-between text-xs">
-                    <div class="flex items-center gap-2">
-                        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${bangMau[idx % bangMau.length]}"></span>
-                        <span class="text-zinc-600">${item.ten_dm}</span>
-                    </div>
-                    <span class="font-semibold text-zinc-900 so_thang_hang">${new Intl.NumberFormat('vi-VN').format(item.doanh_thu)} ₫</span>
-                </div>
-            `).join('');
         }
     }
 }
@@ -264,7 +282,6 @@ function renderTongQuan(csdl, { mapKhachHang, mapDanhMuc, chedocongno: chedo, ky
     document.getElementById('chiso_saphethang').textContent = spSapHet.length;
 
     const thongKeDanhMuc = tinhThongKeDanhMuc(csdl);
-    capnhatbieudotongquan(csdl, ky, thongKeDanhMuc);
 
     document.getElementById('banggiaodichganday').innerHTML = csdl.hoa_don.slice().reverse().slice(0, 5).map((hd) => `
         <tr class="hover:bg-zinc-50/80 transition">
@@ -286,6 +303,8 @@ function renderTongQuan(csdl, { mapKhachHang, mapDanhMuc, chedocongno: chedo, ky
                 <td class="py-2.5 px-4 text-right"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-amber-50 text-amber-700 so_thang_hang">${sp.ton_kho} ${sp.don_vi}</span></td>
             </tr>
         `).join('');
+
+    capnhatbieudotongquan(csdl, ky, thongKeDanhMuc);
 
     return thongKeDanhMuc;
 }

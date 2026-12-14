@@ -13,7 +13,18 @@ function hienthongbao(noidung) {
     setTimeout(() => hop.classList.add('translate-y-20', 'opacity-0'), 2600);
 }
 
+function huytatcabieudo() {
+    [bieudoDoanhThuTheoKy, bieudoTyTrongDanhMuc, bieudoXuHuongThang, bieudoTopSanPham].forEach((bd) => bd && bd.destroy());
+    bieudoDoanhThuTheoKy = null;
+    bieudoTyTrongDanhMuc = null;
+    bieudoXuHuongThang = null;
+    bieudoTopSanPham = null;
+    kyBieuDoDangVe = null;
+}
+
 async function chuyentrang(matrang) {
+    huytatcabieudo();
+
     const danhsachtieude = {
         tongquan: 'Bảng điều khiển',
         banhang: 'Bán hàng & Hóa đơn',
@@ -34,6 +45,8 @@ async function chuyentrang(matrang) {
 
     const tieude = document.getElementById('tieudetrang');
     if (tieude && danhsachtieude[matrang]) tieude.textContent = danhsachtieude[matrang];
+
+    sessionStorage.setItem('sevo_trang_hien_tai', matrang);
 
     document.getElementById('thanhben')?.classList.remove('mo_mobile');
     await capnhattoanbogiaodien();
@@ -82,6 +95,7 @@ function kiemtraphiennguoidung() {
         sessionStorage.removeItem('sevo_da_dang_nhap');
         sessionStorage.removeItem('sevo_token');
         sessionStorage.removeItem('sevo_nguoi_dung');
+        sessionStorage.removeItem('sevo_trang_hien_tai');
         window.location.replace('dangnhap/dangnhap.html');
     });
 
@@ -123,6 +137,8 @@ async function capnhattoanbogiaodien() {
         hienthongbao('Không kết nối được Backend cổng 3000. Hãy chạy npm start trong thư mục BE.');
     }
 
+    document.body.classList.add('da_tai_xong');
+
     if (window.lucide) lucide.createIcons();
 }
 
@@ -143,5 +159,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         document.getElementById('thanhben').classList.toggle('mo_mobile');
     });
 
-    await capnhattoanbogiaodien();
+    const trangdaluu = sessionStorage.getItem('sevo_trang_hien_tai');
+    const tranghople = trangdaluu
+        && document.getElementById('trang_' + trangdaluu)
+        && document.querySelector('.muc_menu[data-trang="' + trangdaluu + '"]:not(.hidden)');
+    await chuyentrang(tranghople ? trangdaluu : 'tongquan');
 });
