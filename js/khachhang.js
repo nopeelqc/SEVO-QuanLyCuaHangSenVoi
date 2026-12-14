@@ -15,19 +15,30 @@ function renderKhachHang(csdl) {
     }).join('');
 }
 
+function taomakhachhangmoi(danhsachkh) {
+    const lonnhat = danhsachkh.reduce((max, kh) => {
+        const so = parseInt(String(kh.ma_kh).replace(/\D/g, ''), 10);
+        return !isNaN(so) && so > max ? so : max;
+    }, 0);
+    return 'KH' + String(lonnhat + 1).padStart(2, '0');
+}
+
 document.addEventListener('DOMContentLoaded', () => {
-    document.getElementById('bieumaukhachhang')?.addEventListener('submit', (e) => {
+    document.getElementById('bieumaukhachhang')?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const csdl = laycsdl();
         const ho_ten = document.getElementById('tenkhachhang_moi').value.trim();
         const sdt = document.getElementById('sdtkhachhang_moi').value.trim();
         const dia_chi = document.getElementById('diachikhachhang_moi').value.trim();
-        const ma_kh = 'KH' + String(csdl.khach_hang.length + 1).padStart(2, '0');
+        const ma_kh = taomakhachhangmoi(csdl.khach_hang);
 
-        csdl.khach_hang.push({ ma_kh, ho_ten, sdt, dia_chi, cong_no: 0 });
-        luucsdl(csdl);
-        e.target.reset();
-        capnhattoanbogiaodien();
-        hienthongbao('Đã thêm hồ sơ khách hàng ' + ho_ten);
+        try {
+            await themkhachhangsupabase({ ma_kh, ho_ten, sdt, dia_chi, cong_no: 0 });
+            e.target.reset();
+            capnhattoanbogiaodien();
+            hienthongbao('Đã thêm hồ sơ khách hàng ' + ho_ten);
+        } catch (loi) {
+            hienthongbao('Lỗi lưu khách hàng lên Supabase.');
+        }
     });
 });

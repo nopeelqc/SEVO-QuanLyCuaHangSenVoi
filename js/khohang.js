@@ -7,6 +7,12 @@ function renderKhoHang(csdl, { mapSanPham, mapNCC }) {
         (sp) => `<option value="${sp.ma_sp}">${sp.ma_sp} — ${sp.ten_sp} (Tồn: ${sp.ton_kho})</option>`
     ).join('');
 
+    const inputGiaNhap = document.getElementById('dongia_nhap');
+    const spDauTien = csdl.san_pham.find((s) => s.ma_sp === document.getElementById('chonsanpham_nhap').value);
+    if (inputGiaNhap && !inputGiaNhap.value && spDauTien) {
+        inputGiaNhap.value = spDauTien.gia_nhap;
+    }
+
     document.getElementById('banglichsunhapkho').innerHTML = csdl.phieu_nhap.slice().reverse().map((pn) => {
         const cacChiTiet = csdl.chi_tiet_phieu_nhap.filter((ct) => ct.ma_pn === pn.ma_pn);
         const tenThietBi = cacChiTiet.map((ct) => mapSanPham[ct.ma_sp]?.ten_sp || ct.ma_sp).join(', ');
@@ -33,6 +39,14 @@ function renderKhoHang(csdl, { mapSanPham, mapNCC }) {
     `).join('');
 }
 
+function taomaphieunhapmoi(danhsachpn) {
+    const lonnhat = danhsachpn.reduce((max, pn) => {
+        const so = parseInt(String(pn.ma_pn).replace(/\D/g, ''), 10);
+        return !isNaN(so) && so > max ? so : max;
+    }, 0);
+    return 'PN' + String(lonnhat + 1).padStart(2, '0');
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('chonsanpham_nhap')?.addEventListener('change', (e) => {
         const csdl = laycsdl();
@@ -40,7 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (sp) document.getElementById('dongia_nhap').value = sp.gia_nhap;
     });
 
-    document.getElementById('bieumaunhapkho')?.addEventListener('submit', (e) => {
+    document.getElementById('bieumaunhapkho')?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const csdl = laycsdl();
         const nguoidung = JSON.parse(sessionStorage.getItem('sevo_nguoi_dung') || '{"ma_nv":"NV01"}');
@@ -50,32 +64,41 @@ document.addEventListener('DOMContentLoaded', () => {
         const don_gia_nhap = parseInt(document.getElementById('dongia_nhap').value, 10);
 
         const sp = csdl.san_pham.find((s) => s.ma_sp === ma_sp);
-        if (sp && so_luong_nhap > 0) {
-            sp.ton_kho += so_luong_nhap;
-            sp.gia_nhap = don_gia_nhap;
-            const ma_pn = 'PN' + String(csdl.phieu_nhap.length + 1).padStart(2, '0');
+        if (!sp || so_luong_nhap <= 0) return;
+
+        try {
+            const ma_pn = taomaphieunhapmoi(csdl.phieu_nhap);
             const ngay_nhap = new Date().toISOString().slice(0, 10);
             const thanh_tien = so_luong_nhap * don_gia_nhap;
 
-            csdl.phieu_nhap.push({
+            const phieunhapmoi = {
                 ma_pn,
                 ngay_nhap,
                 ma_ncc,
                 ma_nv: nguoidung.ma_nv || 'NV01',
                 tong_tien_nhap: thanh_tien
-            });
-            csdl.chi_tiet_phieu_nhap.push({
+            };
+
+            const chitietnhap = {
                 ma_pn,
                 ma_sp,
                 so_luong_nhap,
                 don_gia_nhap,
                 thanh_tien
-            });
+            };
 
-            luucsdl(csdl);
+            const capnhatsp = {
+                ma_sp,
+                ton_kho: sp.ton_kho + so_luong_nhap,
+                gia_nhap: don_gia_nhap
+            };
+
+            await luuphieunhapsupabase(phieunhapmoi, chitietnhap, capnhatsp);
             e.target.reset();
             capnhattoanbogiaodien();
             hienthongbao(`Đã lập phiếu nhập ${ma_pn} (+${so_luong_nhap} ${sp.don_vi})!`);
+        } catch (loi) {
+            hienthongbao('Lỗi lưu phiếu nhập kho lên Supabase.');
         }
     });
 });

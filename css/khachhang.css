@@ -1,0 +1,7 @@
+#trang_khachhang > div,
+#trang_khachhang .rounded-xl {
+    border-radius: 0;
+    border: 1px solid #d4d4d8;
+    box-shadow: none;
+    background-color: #ffffff;
+}

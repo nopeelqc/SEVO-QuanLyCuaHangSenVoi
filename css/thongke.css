@@ -1,0 +1,60 @@
+#trang_thongke:not(.hidden) {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-width: none;
+    margin: 0;
+}
+
+#trang_thongke > div {
+    background-color: #ffffff;
+    border: 1px solid #d4d4d8;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+#trang_thongke > div + div {
+    border-top: 0;
+}
+
+#trang_thongke > div:nth-child(1) {
+    gap: 0;
+    background-color: #fafafa;
+}
+
+#trang_thongke > div:nth-child(1) > div {
+    border: 0;
+    border-radius: 0;
+    border-right: 1px solid #d4d4d8;
+    border-bottom: 1px solid #d4d4d8;
+    padding: 1.5rem 1.75rem;
+}
+
+@media (min-width: 1024px) {
+    #trang_thongke > div:nth-child(1) > div:last-child {
+        border-right: 0;
+    }
+    #trang_thongke > div:nth-child(1) > div {
+        border-bottom: 0;
+    }
+}
+
+#trang_thongke > div:nth-child(2) {
+    gap: 0;
+}
+
+#trang_thongke > div:nth-child(2) > div {
+    border: 0;
+    border-radius: 0;
+    padding: 1.5rem 1.75rem;
+}
+
+@media (min-width: 1024px) {
+    #trang_thongke > div:nth-child(2) > div:first-child {
+        border-right: 1px solid #d4d4d8;
+    }
+}
+
+#trang_thongke .h-64 {
+    min-height: 16rem;
+}

@@ -1,0 +1,6 @@
+.env
+BE/.env
+node_modules/
+BE/node_modules/
+.DS_Store
+Thumbs.db

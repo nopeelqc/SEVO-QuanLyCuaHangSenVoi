@@ -81,6 +81,14 @@ function renderBanHang(csdl, { mapKhachHang, mapNhanVien }) {
     vegiohangtam();
 }
 
+function taomahoadonmoi(danhsachhd) {
+    const lonnhat = danhsachhd.reduce((max, hd) => {
+        const so = parseInt(String(hd.ma_hd).replace(/\D/g, ''), 10);
+        return !isNaN(so) && so > max ? so : max;
+    }, 1000);
+    return 'HD' + (lonnhat + 1);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('nutthemvaogio')?.addEventListener('click', () => {
         const ma_sp = document.getElementById('chonsanpham_hd').value;
@@ -113,45 +121,57 @@ document.addEventListener('DOMContentLoaded', () => {
         vegiohangtam();
     });
 
-    document.getElementById('nutluuhoadon')?.addEventListener('click', () => {
+    document.getElementById('nutluuhoadon')?.addEventListener('click', async () => {
         if (giohangtam.length === 0) {
             hienthongbao('Vui lòng thêm ít nhất 1 sản phẩm vào hóa đơn.');
             return;
         }
 
-        const csdl = laycsdl();
-        const nguoidung = JSON.parse(sessionStorage.getItem('sevo_nguoi_dung') || '{"ma_nv":"NV01"}');
-        const ma_kh = document.getElementById('chonkhachhang_hd').value;
-        const tong_tien = giohangtam.reduce((tong, item) => tong + item.thanh_tien, 0);
-        const ngay_lap = new Date().toISOString().slice(0, 10);
-        const ma_hd = 'HD' + (1001 + csdl.hoa_don.length);
+        const nutluu = document.getElementById('nutluuhoadon');
+        nutluu.disabled = true;
 
-        giohangtam.forEach((item) => {
-            const sp = csdl.san_pham.find((s) => s.ma_sp === item.ma_sp);
-            if (sp) sp.ton_kho = Math.max(0, sp.ton_kho - item.so_luong);
+        try {
+            const csdl = laycsdl();
+            const nguoidung = JSON.parse(sessionStorage.getItem('sevo_nguoi_dung') || '{"ma_nv":"NV01"}');
+            const ma_kh = document.getElementById('chonkhachhang_hd').value;
+            const tong_tien = giohangtam.reduce((tong, item) => tong + item.thanh_tien, 0);
+            const ngay_lap = new Date().toISOString().slice(0, 10);
+            const ma_hd = taomahoadonmoi(csdl.hoa_don);
 
-            csdl.chi_tiet_hoa_don.push({
+            const hoadonmoi = {
+                ma_hd,
+                ngay_lap,
+                ma_kh,
+                ma_nv: nguoidung.ma_nv || 'NV01',
+                tong_tien,
+                trang_thai: 'Đã thanh toán'
+            };
+
+            const danhsachchitiet = giohangtam.map((item) => ({
                 ma_hd,
                 ma_sp: item.ma_sp,
                 so_luong: item.so_luong,
                 don_gia: item.don_gia,
                 thanh_tien: item.thanh_tien
+            }));
+
+            const danhsachtonkhomoi = giohangtam.map((item) => {
+                const sp = csdl.san_pham.find((s) => s.ma_sp === item.ma_sp);
+                return {
+                    ma_sp: item.ma_sp,
+                    ton_kho: Math.max(0, (sp ? sp.ton_kho : 0) - item.so_luong)
+                };
             });
-        });
 
-        csdl.hoa_don.push({
-            ma_hd,
-            ngay_lap,
-            ma_kh,
-            ma_nv: nguoidung.ma_nv || 'NV01',
-            tong_tien,
-            trang_thai: 'Đã thanh toán'
-        });
-
-        luucsdl(csdl);
-        giohangtam = [];
-        capnhattoanbogiaodien();
-        hienthongbao(`Đã lập hóa đơn ${ma_hd} và cập nhật số liệu ngày!`);
+            await luuhoadonsupabase(hoadonmoi, danhsachchitiet, danhsachtonkhomoi);
+            giohangtam = [];
+            capnhattoanbogiaodien();
+            hienthongbao(`Đã lập hóa đơn ${ma_hd} lên Supabase!`);
+        } catch (loi) {
+            hienthongbao('Lỗi khi lưu hóa đơn lên Supabase.');
+        } finally {
+            nutluu.disabled = false;
+        }
     });
 
     document.getElementById('timkiemhoadon')?.addEventListener('input', capnhattoanbogiaodien);

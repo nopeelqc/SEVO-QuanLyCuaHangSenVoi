@@ -4,20 +4,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SEVO — Hệ thống quản lý bán hàng</title>
+	<script>
+        if (sessionStorage.getItem('sevo_da_dang_nhap') !== 'true' || !sessionStorage.getItem('sevo_token')) {
+            window.location.replace('dangnhap/dangnhap.html');
+        }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="tongquan/tongquan.css">
-    <link rel="stylesheet" href="banhang/banhang.css">
-    <link rel="stylesheet" href="sanpham/sanpham.css">
-    <link rel="stylesheet" href="khohang/khohang.css">
-    <link rel="stylesheet" href="khachhang/khachhang.css">
-    <link rel="stylesheet" href="thongke/thongke.css">
-    <link rel="stylesheet" href="taikhoan/taikhoan.css">
+	<link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/tongquan.css">
+    <link rel="stylesheet" href="css/banhang.css">
+    <link rel="stylesheet" href="css/sanpham.css">
+    <link rel="stylesheet" href="css/khohang.css">
+    <link rel="stylesheet" href="css/khachhang.css">
+    <link rel="stylesheet" href="css/thongke.css">
+    <link rel="stylesheet" href="css/taikhoan.css">
 </head>
 <body class="bg-white text-zinc-950 antialiased overflow-hidden">
 
@@ -525,25 +533,62 @@
                     </div>
                 </section>
 
-                <section id="trang_taikhoan" class="phan_he_trang hidden max-w-5xl mx-auto space-y-6 khung_xuat_hien">
-                    <div class="bg-white rounded-xl border border-zinc-200/80 overflow-hidden">
-                        <div class="px-5 py-4 border-b border-zinc-100">
-                            <h3 class="text-sm font-semibold text-zinc-950">Danh sách tài khoản nhân sự</h3>
+                <section id="trang_taikhoan" class="phan_he_trang hidden max-w-7xl mx-auto space-y-6 khung_xuat_hien">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-4 bg-white p-5 rounded-xl border border-zinc-200/80 space-y-4">
+                            <h3 class="text-sm font-semibold text-zinc-950">Cấp tài khoản nhân sự mới</h3>
+                            <form id="bieumautaikhoan" class="space-y-3.5">
+                                <div>
+                                    <label class="block text-xs font-medium text-zinc-600 mb-1">Họ và tên</label>
+                                    <input type="text" id="hoten_nv_moi" required placeholder="Nhập họ tên nhân viên" class="w-full px-3 py-2 text-sm bg-white border border-zinc-200 rounded-lg focus:outline-none focus:border-zinc-900">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-zinc-600 mb-1">Tên đăng nhập</label>
+                                    <input type="text" id="tendn_nv_moi" required placeholder="VD: nhanvien02" class="w-full px-3 py-2 text-sm bg-white border border-zinc-200 rounded-lg focus:outline-none focus:border-zinc-900">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-zinc-600 mb-1">Mật khẩu</label>
+                                    <input type="password" id="matkhau_nv_moi" required placeholder="Nhập mật khẩu khởi tạo" class="w-full px-3 py-2 text-sm bg-white border border-zinc-200 rounded-lg focus:outline-none focus:border-zinc-900">
+                                </div>
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <div>
+                                        <label class="block text-xs font-medium text-zinc-600 mb-1">Số điện thoại</label>
+                                        <input type="text" id="sdt_nv_moi" required placeholder="09xxxxxxxx" class="w-full px-3 py-2 text-sm bg-white border border-zinc-200 rounded-lg focus:outline-none focus:border-zinc-900">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-medium text-zinc-600 mb-1">Quyền hạn</label>
+                                        <select id="quyen_nv_moi" class="w-full px-3 py-2 text-sm bg-white border border-zinc-200 rounded-lg focus:outline-none focus:border-zinc-900">
+                                            <option value="nhanvien">Nhân viên</option>
+                                            <option value="admin">Quản trị viên</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <button type="submit" class="w-full py-2.5 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-medium rounded-lg transition cursor-pointer">
+                                    Tạo tài khoản nhân sự
+                                </button>
+                            </form>
                         </div>
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left border-collapse">
-                                <thead>
-                                    <tr class="border-b border-zinc-100 text-[11px] font-medium text-zinc-400 uppercase">
-                                        <th class="py-3 px-4">Mã NV</th>
-                                        <th class="py-3 px-4">Tên đăng nhập</th>
-                                        <th class="py-3 px-4">Họ và tên</th>
-                                        <th class="py-3 px-4">Số điện thoại</th>
-                                        <th class="py-3 px-4">Quyền hạn</th>
-                                        <th class="py-3 px-4">Trạng thái</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="bangtaikhoan" class="divide-y divide-zinc-100 text-[13px]"></tbody>
-                            </table>
+
+                        <div class="lg:col-span-8 bg-white rounded-xl border border-zinc-200/80 overflow-hidden">
+                            <div class="px-5 py-4 border-b border-zinc-100">
+                                <h3 class="text-sm font-semibold text-zinc-950">Danh sách tài khoản nhân sự</h3>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse">
+                                    <thead>
+                                        <tr class="border-b border-zinc-100 text-[11px] font-medium text-zinc-400 uppercase">
+                                            <th class="py-3 px-4">Mã NV</th>
+                                            <th class="py-3 px-4">Tên đăng nhập</th>
+                                            <th class="py-3 px-4">Họ và tên</th>
+                                            <th class="py-3 px-4">Số điện thoại</th>
+                                            <th class="py-3 px-4">Quyền hạn</th>
+                                            <th class="py-3 px-4">Trạng thái</th>
+                                            <th class="py-3 px-4 text-center">Thao tác</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="bangtaikhoan" class="divide-y divide-zinc-100 text-[13px]"></tbody>
+                                </table>
+                            </div>
                         </div>
                     </div>
                 </section>
@@ -604,14 +649,14 @@
 
     <div id="hopthongbao" class="fixed bottom-5 right-5 bg-zinc-900 text-white text-xs font-medium px-4 py-3 rounded-lg shadow-lg translate-y-20 opacity-0 transition-all duration-200 z-50"></div>
 
-    <script src="js/dulieumau.js"></script>
-    <script src="tongquan/tongquan.js"></script>
-    <script src="banhang/banhang.js"></script>
-    <script src="sanpham/sanpham.js"></script>
-    <script src="khohang/khohang.js"></script>
-    <script src="khachhang/khachhang.js"></script>
-    <script src="thongke/thongke.js"></script>
-    <script src="taikhoan/taikhoan.js"></script>
+    <script src="js/ketnoiapi.js"></script>
+    <script src="js/tongquan.js"></script>
+    <script src="js/banhang.js"></script>
+    <script src="js/sanpham.js"></script>
+    <script src="js/khohang.js"></script>
+    <script src="js/khachhang.js"></script>
+    <script src="js/thongke.js"></script>
+    <script src="js/taikhoan.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

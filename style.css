@@ -89,6 +89,34 @@
     font-weight: 600;
 }
 
+table {
+    border-collapse: collapse;
+}
+
+table th,
+table td {
+    border-bottom: 1px solid #e4e4e7;
+}
+
+table th + th,
+table td + td {
+    border-left: 1px solid #e4e4e7;
+}
+
+@media (max-width: 767px) {
+    .thanh_ben {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 40;
+        transform: translateX(-100%);
+    }
+    .thanh_ben.mo_mobile {
+        transform: translateX(0);
+    }
+}
+
 ::-webkit-scrollbar {
     width: 5px;
     height: 5px;
