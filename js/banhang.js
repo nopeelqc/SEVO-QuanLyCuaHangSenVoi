@@ -81,14 +81,6 @@ function renderBanHang(csdl, { mapKhachHang, mapNhanVien }) {
     vegiohangtam();
 }
 
-function taomahoadonmoi(danhsachhd) {
-    const lonnhat = danhsachhd.reduce((max, hd) => {
-        const so = parseInt(String(hd.ma_hd).replace(/\D/g, ''), 10);
-        return !isNaN(so) && so > max ? so : max;
-    }, 1000);
-    return 'HD' + (lonnhat + 1);
-}
-
 document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('nutthemvaogio')?.addEventListener('click', () => {
         const ma_sp = document.getElementById('chonsanpham_hd').value;
@@ -132,11 +124,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         try {
             const csdl = laycsdl();
-            const nguoidung = JSON.parse(sessionStorage.getItem('sevo_nguoi_dung') || '{"ma_nv":"NV01"}');
+            const nguoidung = laynguoidung('{"ma_nv":"NV01"}');
             const ma_kh = document.getElementById('chonkhachhang_hd').value;
             const tong_tien = giohangtam.reduce((tong, item) => tong + item.thanh_tien, 0);
             const ngay_lap = new Date().toISOString().slice(0, 10);
-            const ma_hd = taomahoadonmoi(csdl.hoa_don);
+            const ma_hd = taomamoi(csdl.hoa_don, 'ma_hd', 'HD', 0, 1000);
 
             const hoadonmoi = {
                 ma_hd,
@@ -167,7 +159,7 @@ document.addEventListener('DOMContentLoaded', () => {
             giohangtam = [];
             capnhattoanbogiaodien();
             hienthongbao(`Đã lập hóa đơn ${ma_hd} lên Supabase!`);
-        } catch (loi) {
+        } catch {
             hienthongbao('Lỗi khi lưu hóa đơn lên Supabase.');
         } finally {
             nutluu.disabled = false;

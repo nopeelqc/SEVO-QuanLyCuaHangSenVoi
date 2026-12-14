@@ -1,5 +1,11 @@
+function hienmodalsanpham() {
+    const modal = document.getElementById('modalsanpham');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+}
+
 function momodalsanpham() {
-    const nguoiDung = JSON.parse(sessionStorage.getItem('sevo_nguoi_dung') || '{}');
+    const nguoiDung = laynguoidung();
     if (nguoiDung.quyen !== 'admin') {
         hienthongbao('Chỉ Quản trị viên mới được thêm sản phẩm.');
         return;
@@ -7,9 +13,7 @@ function momodalsanpham() {
     document.getElementById('masanpham_sua').value = '';
     document.getElementById('bieumausanpham').reset();
     document.getElementById('tieudemodalsanpham').textContent = 'Thêm sản phẩm mới';
-    const modal = document.getElementById('modalsanpham');
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
+    hienmodalsanpham();
 }
 
 function dongmodalsanpham() {
@@ -31,9 +35,7 @@ function suasanpham(ma_sp) {
     document.getElementById('tonkhobandau_nhap').value = sp.ton_kho;
     document.getElementById('baohanh_nhap').value = sp.bao_hanh;
     document.getElementById('tieudemodalsanpham').textContent = 'Cập nhật sản phẩm ' + sp.ma_sp;
-    const modal = document.getElementById('modalsanpham');
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
+    hienmodalsanpham();
 }
 
 async function xoasanpham(ma_sp) {
@@ -42,13 +44,13 @@ async function xoasanpham(ma_sp) {
         await xoasanphamsupabase(ma_sp);
         capnhattoanbogiaodien();
         hienthongbao('Đã xóa sản phẩm ' + ma_sp);
-    } catch (loi) {
+    } catch {
         hienthongbao('Không thể xóa sản phẩm hoặc bạn không có quyền admin.');
     }
 }
 
 function vebangsanpham(csdl, mapDanhMuc) {
-    const nguoiDung = JSON.parse(sessionStorage.getItem('sevo_nguoi_dung') || '{}');
+    const nguoiDung = laynguoidung();
     const laAdmin = nguoiDung.quyen === 'admin';
     const tukhoa = (document.getElementById('timkiemsanpham')?.value || '').toLowerCase();
     const danhmucchon = document.getElementById('locdanhmuc')?.value || 'tatca';
@@ -98,14 +100,6 @@ function renderSanPham(csdl, { mapDanhMuc }) {
     vebangsanpham(csdl, mapDanhMuc);
 }
 
-function taomasanphammoi(danhsachsp) {
-    const lonnhat = danhsachsp.reduce((max, sp) => {
-        const so = parseInt(String(sp.ma_sp).replace(/\D/g, ''), 10);
-        return !isNaN(so) && so > max ? so : max;
-    }, 0);
-    return 'SV' + String(lonnhat + 1).padStart(3, '0');
-}
-
 document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('bieumausanpham')?.addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -124,13 +118,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 await capnhatsanphamsupabase(maspsua, { ten_sp, ma_dm, don_vi, gia_nhap, gia_ban, ton_kho, bao_hanh });
                 hienthongbao('Đã cập nhật thông tin sản phẩm ' + maspsua);
             } else {
-                const ma_sp = taomasanphammoi(csdl.san_pham);
+                const ma_sp = taomamoi(csdl.san_pham, 'ma_sp', 'SV', 3);
                 await themsanphamsupabase({ ma_sp, ten_sp, ma_dm, don_vi, gia_nhap, gia_ban, ton_kho, bao_hanh });
                 hienthongbao('Đã thêm sản phẩm mới ' + ma_sp);
             }
             dongmodalsanpham();
             capnhattoanbogiaodien();
-        } catch (loi) {
+        } catch {
             hienthongbao('Bạn không có quyền thực hiện thao tác này.');
         }
     });

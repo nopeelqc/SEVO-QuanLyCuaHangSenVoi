@@ -1,5 +1,5 @@
 function renderTaiKhoan(csdl) {
-    const nguoiDungHienTai = JSON.parse(sessionStorage.getItem('sevo_nguoi_dung') || '{}');
+    const nguoiDungHienTai = laynguoidung();
     document.getElementById('bangtaikhoan').innerHTML = csdl.tai_khoan.map((tk) => {
         const laBanThan = tk.ma_nv === nguoiDungHienTai.ma_nv;
         const dangHoatDong = tk.trang_thai === 'Hoạt động';
@@ -26,22 +26,14 @@ function renderTaiKhoan(csdl) {
     }).join('');
 }
 
-function taomanhanvienmoi(danhsachnv) {
-    const lonnhat = danhsachnv.reduce((max, nv) => {
-        const so = parseInt(String(nv.ma_nv).replace(/\D/g, ''), 10);
-        return !isNaN(so) && so > max ? so : max;
-    }, 0);
-    return 'NV' + String(lonnhat + 1).padStart(2, '0');
-}
-
 async function doitrangthaitaikhoan(ma_nv, trangthaimoi) {
-    const nguoiDungHienTai = JSON.parse(sessionStorage.getItem('sevo_nguoi_dung') || '{}');
+    const nguoiDungHienTai = laynguoidung();
     if (nguoiDungHienTai.quyen !== 'admin') return;
     try {
         await capnhattaikhoansupabase(ma_nv, { trang_thai: trangthaimoi });
         capnhattoanbogiaodien();
         hienthongbao(`Đã chuyển trạng thái ${ma_nv} sang ${trangthaimoi}.`);
-    } catch (loi) {
+    } catch {
         hienthongbao('Lỗi cập nhật trạng thái tài khoản.');
     }
 }
@@ -49,7 +41,7 @@ async function doitrangthaitaikhoan(ma_nv, trangthaimoi) {
 document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('bieumautaikhoan')?.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const nguoiDungHienTai = JSON.parse(sessionStorage.getItem('sevo_nguoi_dung') || '{}');
+        const nguoiDungHienTai = laynguoidung();
         if (nguoiDungHienTai.quyen !== 'admin') {
             hienthongbao('Chỉ Quản trị viên mới được cấp tài khoản.');
             return;
@@ -67,7 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        const ma_nv = taomanhanvienmoi(csdl.tai_khoan);
+        const ma_nv = taomamoi(csdl.tai_khoan, 'ma_nv', 'NV', 2);
         try {
             await themtaikhoansupabase({
                 ma_nv,
@@ -81,7 +73,7 @@ document.addEventListener('DOMContentLoaded', () => {
             e.target.reset();
             capnhattoanbogiaodien();
             hienthongbao('Đã cấp tài khoản ' + ten_dn + ' cho ' + ho_ten);
-        } catch (loi) {
+        } catch {
             hienthongbao('Lỗi tạo tài khoản trên Supabase.');
         }
     });

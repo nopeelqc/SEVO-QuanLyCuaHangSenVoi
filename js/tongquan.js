@@ -61,6 +61,131 @@ function tinhThongKeDanhMuc(csdl) {
     return thongKeDanhMuc;
 }
 
+const dinhdangtienbieudo = (ctx) => ' ' + new Intl.NumberFormat('vi-VN').format(ctx.raw) + ' ₫';
+
+const cauhinhchuthichbieudo = {
+    backgroundColor: '#18181b',
+    padding: 10,
+    cornerRadius: 8,
+    callbacks: { label: dinhdangtienbieudo }
+};
+
+function vebieudodoanhthu(csdl, kyDoanhThu) {
+    const canvas = document.getElementById('bieudodoanhthu7ngay');
+    if (!canvas) return;
+
+    const soNgay = kyDoanhThu === '1thang' ? 30 : 7;
+    const { nhanNgay, giatriNgay } = tinhChuoiDoanhThu(csdl, soNgay);
+
+    const tieudeBieuDo = document.getElementById('tieudebieudodoanhthu');
+    if (tieudeBieuDo) {
+        tieudeBieuDo.textContent = `Biểu đồ doanh thu ${soNgay} ngày gần nhất`;
+    }
+
+    if (bieudoDoanhThuTheoKy && kyBieuDoDangVe === kyDoanhThu) {
+        bieudoDoanhThuTheoKy.data.labels = nhanNgay;
+        bieudoDoanhThuTheoKy.data.datasets[0].data = giatriNgay;
+        bieudoDoanhThuTheoKy.update('none');
+        return;
+    }
+
+    bieudoDoanhThuTheoKy?.destroy();
+    kyBieuDoDangVe = kyDoanhThu;
+    bieudoDoanhThuTheoKy = new Chart(canvas, {
+        type: 'bar',
+        data: {
+            labels: nhanNgay,
+            datasets: [{
+                label: 'Doanh thu',
+                data: giatriNgay,
+                backgroundColor: '#18181b',
+                hoverBackgroundColor: '#3f3f46',
+                borderRadius: 0,
+                maxBarThickness: soNgay === 30 ? 16 : 32
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animations: {
+                x: { duration: 0 },
+                width: { duration: 0 }
+            },
+            plugins: {
+                legend: { display: false },
+                tooltip: cauhinhchuthichbieudo
+            },
+            scales: {
+                x: {
+                    grid: { display: false },
+                    border: { display: false },
+                    ticks: { maxTicksLimit: soNgay === 30 ? 10 : 7 }
+                },
+                y: {
+                    beginAtZero: true,
+                    border: { display: false },
+                    grid: { color: '#f4f4f5' },
+                    ticks: {
+                        maxTicksLimit: 6,
+                        callback: (val) => dinhDangNganGon(val)
+                    }
+                }
+            }
+        }
+    });
+}
+
+function vebieudotytrong(dsDanhMuc) {
+    const canvas = document.getElementById('bieudotytrongdanhmuc');
+    if (!canvas) return;
+
+    const bangMau = ['#18181b', '#52525b', '#a1a1aa', '#d4d4d8'];
+    const chuthich = document.getElementById('chuthichdanhmuc');
+    if (chuthich) {
+        chuthich.innerHTML = dsDanhMuc.map((item, idx) => `
+            <div class="flex items-center justify-between text-xs">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${bangMau[idx % bangMau.length]}"></span>
+                    <span class="text-zinc-600">${item.ten_dm}</span>
+                </div>
+                <span class="font-semibold text-zinc-900 so_thang_hang">${dinhdangtien(item.doanh_thu)}</span>
+            </div>
+        `).join('');
+    }
+
+    const nhan = dsDanhMuc.map((t) => t.ten_dm);
+    const giatri = dsDanhMuc.map((t) => t.doanh_thu);
+
+    if (bieudoTyTrongDanhMuc) {
+        bieudoTyTrongDanhMuc.data.labels = nhan;
+        bieudoTyTrongDanhMuc.data.datasets[0].data = giatri;
+        bieudoTyTrongDanhMuc.update('none');
+        return;
+    }
+
+    bieudoTyTrongDanhMuc = new Chart(canvas, {
+        type: 'doughnut',
+        data: {
+            labels: nhan,
+            datasets: [{
+                data: giatri,
+                backgroundColor: bangMau,
+                borderWidth: 2,
+                borderColor: '#ffffff'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '72%',
+            plugins: {
+                legend: { display: false },
+                tooltip: cauhinhchuthichbieudo
+            }
+        }
+    });
+}
+
 function capnhatbieudotongquan(csdl, kyDoanhThu = '7ngay', thongKeDanhMuc = null) {
     if (typeof Chart === 'undefined') return;
     if (document.getElementById('trang_tongquan')?.classList.contains('hidden')) return;
@@ -68,131 +193,8 @@ function capnhatbieudotongquan(csdl, kyDoanhThu = '7ngay', thongKeDanhMuc = null
     Chart.defaults.font.family = "'Be Vietnam Pro', sans-serif";
     Chart.defaults.color = '#71717a';
 
-    const soNgay = kyDoanhThu === '1thang' ? 30 : 7;
-    const { nhanNgay, giatriNgay } = tinhChuoiDoanhThu(csdl, soNgay);
-
-    const tieudeBieuDo = document.getElementById('tieudebieudodoanhthu');
-    if (tieudeBieuDo) {
-        tieudeBieuDo.textContent = kyDoanhThu === '1thang'
-            ? 'Biểu đồ doanh thu 30 ngày gần nhất'
-            : 'Biểu đồ doanh thu 7 ngày gần nhất';
-    }
-
-    const ctxDoanhThu = document.getElementById('bieudodoanhthu7ngay');
-    if (ctxDoanhThu) {
-        if (bieudoDoanhThuTheoKy && kyBieuDoDangVe === kyDoanhThu) {
-            bieudoDoanhThuTheoKy.data.labels = nhanNgay;
-            bieudoDoanhThuTheoKy.data.datasets[0].data = giatriNgay;
-            bieudoDoanhThuTheoKy.update('none');
-        } else {
-        if (bieudoDoanhThuTheoKy) bieudoDoanhThuTheoKy.destroy();
-        kyBieuDoDangVe = kyDoanhThu;
-        bieudoDoanhThuTheoKy = new Chart(ctxDoanhThu, {
-            type: 'bar',
-            data: {
-                labels: nhanNgay,
-                datasets: [{
-                    label: 'Doanh thu',
-                    data: giatriNgay,
-                    backgroundColor: '#18181b',
-                    hoverBackgroundColor: '#3f3f46',
-                    borderRadius: 0,
-                    maxBarThickness: soNgay === 30 ? 16 : 32
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                animations: {
-                    x: { duration: 0 },
-                    width: { duration: 0 }
-                },
-                plugins: {
-                    legend: { display: false },
-                    tooltip: {
-                        backgroundColor: '#18181b',
-                        padding: 10,
-                        cornerRadius: 8,
-                        callbacks: {
-                            label: (ctx) => ' ' + new Intl.NumberFormat('vi-VN').format(ctx.raw) + ' ₫'
-                        }
-                    }
-                },
-                scales: {
-                    x: {
-                        grid: { display: false },
-                        border: { display: false },
-                        ticks: {
-                            maxTicksLimit: soNgay === 30 ? 10 : 7
-                        }
-                    },
-                    y: {
-                        beginAtZero: true,
-                        border: { display: false },
-                        grid: { color: '#f4f4f5' },
-                        ticks: {
-                            maxTicksLimit: 6,
-                            callback: (val) => dinhDangNganGon(val)
-                        }
-                    }
-                }
-            }
-        });
-        }
-    }
-
-    const dsDanhMuc = thongKeDanhMuc || tinhThongKeDanhMuc(csdl);
-    const bangMau = ['#18181b', '#52525b', '#a1a1aa', '#d4d4d8'];
-    const ctxTyTrong = document.getElementById('bieudotytrongdanhmuc');
-    if (ctxTyTrong) {
-        const chuthich = document.getElementById('chuthichdanhmuc');
-        if (chuthich) {
-            chuthich.innerHTML = dsDanhMuc.map((item, idx) => `
-                <div class="flex items-center justify-between text-xs">
-                    <div class="flex items-center gap-2">
-                        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${bangMau[idx % bangMau.length]}"></span>
-                        <span class="text-zinc-600">${item.ten_dm}</span>
-                    </div>
-                    <span class="font-semibold text-zinc-900 so_thang_hang">${new Intl.NumberFormat('vi-VN').format(item.doanh_thu)} ₫</span>
-                </div>
-            `).join('');
-        }
-
-        if (bieudoTyTrongDanhMuc) {
-            bieudoTyTrongDanhMuc.data.labels = dsDanhMuc.map((t) => t.ten_dm);
-            bieudoTyTrongDanhMuc.data.datasets[0].data = dsDanhMuc.map((t) => t.doanh_thu);
-            bieudoTyTrongDanhMuc.update('none');
-        } else {
-        bieudoTyTrongDanhMuc = new Chart(ctxTyTrong, {
-            type: 'doughnut',
-            data: {
-                labels: dsDanhMuc.map((t) => t.ten_dm),
-                datasets: [{
-                    data: dsDanhMuc.map((t) => t.doanh_thu),
-                    backgroundColor: bangMau,
-                    borderWidth: 2,
-                    borderColor: '#ffffff'
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                cutout: '72%',
-                plugins: {
-                    legend: { display: false },
-                    tooltip: {
-                        backgroundColor: '#18181b',
-                        padding: 10,
-                        cornerRadius: 8,
-                        callbacks: {
-                            label: (ctx) => ' ' + new Intl.NumberFormat('vi-VN').format(ctx.raw) + ' ₫'
-                        }
-                    }
-                }
-            }
-        });
-        }
-    }
+    vebieudodoanhthu(csdl, kyDoanhThu);
+    vebieudotytrong(thongKeDanhMuc || tinhThongKeDanhMuc(csdl));
 }
 
 function doichedocongno() {

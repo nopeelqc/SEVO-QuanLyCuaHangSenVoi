@@ -39,14 +39,6 @@ function renderKhoHang(csdl, { mapSanPham, mapNCC }) {
     `).join('');
 }
 
-function taomaphieunhapmoi(danhsachpn) {
-    const lonnhat = danhsachpn.reduce((max, pn) => {
-        const so = parseInt(String(pn.ma_pn).replace(/\D/g, ''), 10);
-        return !isNaN(so) && so > max ? so : max;
-    }, 0);
-    return 'PN' + String(lonnhat + 1).padStart(2, '0');
-}
-
 document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('chonsanpham_nhap')?.addEventListener('change', (e) => {
         const csdl = laycsdl();
@@ -57,7 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('bieumaunhapkho')?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const csdl = laycsdl();
-        const nguoidung = JSON.parse(sessionStorage.getItem('sevo_nguoi_dung') || '{"ma_nv":"NV01"}');
+        const nguoidung = laynguoidung('{"ma_nv":"NV01"}');
         const ma_ncc = document.getElementById('chonnhacungcap_nhap').value;
         const ma_sp = document.getElementById('chonsanpham_nhap').value;
         const so_luong_nhap = parseInt(document.getElementById('soluong_nhap').value, 10);
@@ -67,7 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!sp || so_luong_nhap <= 0) return;
 
         try {
-            const ma_pn = taomaphieunhapmoi(csdl.phieu_nhap);
+            const ma_pn = taomamoi(csdl.phieu_nhap, 'ma_pn', 'PN', 2);
             const ngay_nhap = new Date().toISOString().slice(0, 10);
             const thanh_tien = so_luong_nhap * don_gia_nhap;
 
@@ -97,7 +89,7 @@ document.addEventListener('DOMContentLoaded', () => {
             e.target.reset();
             capnhattoanbogiaodien();
             hienthongbao(`Đã lập phiếu nhập ${ma_pn} (+${so_luong_nhap} ${sp.don_vi})!`);
-        } catch (loi) {
+        } catch {
             hienthongbao('Lỗi lưu phiếu nhập kho lên Supabase.');
         }
     });

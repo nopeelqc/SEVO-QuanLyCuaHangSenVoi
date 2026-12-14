@@ -1,6 +1,98 @@
 let bieudoXuHuongThang = null;
 let bieudoTopSanPham = null;
 
+const truckhongluoi = {
+    beginAtZero: true,
+    border: { display: false },
+    grid: { color: '#f4f4f5' }
+};
+
+function vebieudoxuhuong(csdl) {
+    const canvas = document.getElementById('bieudoxuhuongthang');
+    if (!canvas) return;
+
+    const { nhanNgay, giatriNgay } = tinhChuoiDoanhThu(csdl, 7);
+
+    if (bieudoXuHuongThang) {
+        bieudoXuHuongThang.data.labels = nhanNgay;
+        bieudoXuHuongThang.data.datasets[0].data = giatriNgay;
+        bieudoXuHuongThang.update('none');
+        return;
+    }
+
+    bieudoXuHuongThang = new Chart(canvas, {
+        type: 'line',
+        data: {
+            labels: nhanNgay,
+            datasets: [{
+                label: 'Doanh thu',
+                data: giatriNgay,
+                borderColor: '#18181b',
+                backgroundColor: 'rgba(24, 24, 27, 0.06)',
+                borderWidth: 2,
+                pointBackgroundColor: '#18181b',
+                pointRadius: 3.5,
+                fill: true,
+                tension: 0.35
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                x: { grid: { display: false }, border: { display: false } },
+                y: {
+                    ...truckhongluoi,
+                    ticks: { maxTicksLimit: 6, callback: (val) => dinhDangNganGon(val) }
+                }
+            }
+        }
+    });
+}
+
+function vebieudotopdanhmuc(dulieuthongkedm) {
+    const canvas = document.getElementById('bieudotopsanpham');
+    if (!canvas) return;
+
+    const nhan = dulieuthongkedm.map((t) => t.ten_dm);
+    const giatri = dulieuthongkedm.map((t) => t.doanh_thu);
+
+    if (bieudoTopSanPham) {
+        bieudoTopSanPham.data.labels = nhan;
+        bieudoTopSanPham.data.datasets[0].data = giatri;
+        bieudoTopSanPham.update('none');
+        return;
+    }
+
+    bieudoTopSanPham = new Chart(canvas, {
+        type: 'bar',
+        data: {
+            labels: nhan,
+            datasets: [{
+                label: 'Doanh thu',
+                data: giatri,
+                backgroundColor: '#27272a',
+                borderRadius: 6,
+                barThickness: 20
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                x: {
+                    ...truckhongluoi,
+                    ticks: { maxTicksLimit: 5, callback: (val) => dinhDangNganGon(val) }
+                },
+                y: { grid: { display: false }, border: { display: false } }
+            }
+        }
+    });
+}
+
 function capnhatbieudothongke(csdl, dulieuthongkedm) {
     if (typeof Chart === 'undefined') return;
     if (document.getElementById('trang_thongke')?.classList.contains('hidden')) return;
@@ -8,82 +100,8 @@ function capnhatbieudothongke(csdl, dulieuthongkedm) {
     Chart.defaults.font.family = "'Be Vietnam Pro', sans-serif";
     Chart.defaults.color = '#71717a';
 
-    const dl7 = tinhChuoiDoanhThu(csdl, 7);
-
-    const ctxXuHuong = document.getElementById('bieudoxuhuongthang');
-    if (ctxXuHuong) {
-        if (bieudoXuHuongThang) {
-            bieudoXuHuongThang.data.labels = dl7.nhanNgay;
-            bieudoXuHuongThang.data.datasets[0].data = dl7.giatriNgay;
-            bieudoXuHuongThang.update('none');
-        } else bieudoXuHuongThang = new Chart(ctxXuHuong, {
-            type: 'line',
-            data: {
-                labels: dl7.nhanNgay,
-                datasets: [{
-                    label: 'Doanh thu',
-                    data: dl7.giatriNgay,
-                    borderColor: '#18181b',
-                    backgroundColor: 'rgba(24, 24, 27, 0.06)',
-                    borderWidth: 2,
-                    pointBackgroundColor: '#18181b',
-                    pointRadius: 3.5,
-                    fill: true,
-                    tension: 0.35
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: { legend: { display: false } },
-                scales: {
-                    x: { grid: { display: false }, border: { display: false } },
-                    y: {
-                        beginAtZero: true,
-                        border: { display: false },
-                        grid: { color: '#f4f4f5' },
-                        ticks: { maxTicksLimit: 6, callback: (val) => dinhDangNganGon(val) }
-                    }
-                }
-            }
-        });
-    }
-
-    const ctxTopSP = document.getElementById('bieudotopsanpham');
-    if (ctxTopSP) {
-        if (bieudoTopSanPham) {
-            bieudoTopSanPham.data.labels = dulieuthongkedm.map((t) => t.ten_dm);
-            bieudoTopSanPham.data.datasets[0].data = dulieuthongkedm.map((t) => t.doanh_thu);
-            bieudoTopSanPham.update('none');
-        } else bieudoTopSanPham = new Chart(ctxTopSP, {
-            type: 'bar',
-            data: {
-                labels: dulieuthongkedm.map((t) => t.ten_dm),
-                datasets: [{
-                    label: 'Doanh thu',
-                    data: dulieuthongkedm.map((t) => t.doanh_thu),
-                    backgroundColor: '#27272a',
-                    borderRadius: 6,
-                    barThickness: 20
-                }]
-            },
-            options: {
-                indexAxis: 'y',
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: { legend: { display: false } },
-                scales: {
-                    x: {
-                        beginAtZero: true,
-                        border: { display: false },
-                        grid: { color: '#f4f4f5' },
-                        ticks: { maxTicksLimit: 5, callback: (val) => dinhDangNganGon(val) }
-                    },
-                    y: { grid: { display: false }, border: { display: false } }
-                }
-            }
-        });
-    }
+    vebieudoxuhuong(csdl);
+    vebieudotopdanhmuc(dulieuthongkedm);
 }
 
 function renderThongKe(csdl, { dulieuthongkedm }) {
